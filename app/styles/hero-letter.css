@@ -710,6 +710,7 @@
 }
 
 .letter-closing {
+  padding-right: 94px;
   color: #3d2925;
   font-family: var(--font-hand);
   font-size: clamp(1.3rem, 2.2vw, 1.5rem);

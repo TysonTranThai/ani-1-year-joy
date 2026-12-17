@@ -372,8 +372,8 @@ export function validateContent(input: unknown): ValidationResult {
       salutation: cleanText(letterRaw.salutation, "letter.salutation", 1, 140),
       paragraphs: stringArray(letterRaw.paragraphs, "letter.paragraphs", 1, 12, 1600),
       closing: cleanText(letterRaw.closing, "letter.closing", 1, 80),
-      signature: cleanText(letterRaw.signature, "letter.signature", 1, 80),
-      ps: cleanText(letterRaw.ps, "letter.ps", 1, 360),
+      signature: cleanText(letterRaw.signature, "letter.signature", 0, 80),
+      ps: cleanText(letterRaw.ps, "letter.ps", 0, 360),
       placeholder: false,
     };
 

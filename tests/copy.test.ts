@@ -32,8 +32,18 @@ test("scrapbook content uses Tyson's name and real facts", () => {
   const content = result.content;
   assert.equal(content.site.partnerName, "Joy");
   assert.equal(content.site.fromName, "Tyson");
-  assert.equal(content.letter.signature, "Tyson");
+  assert.equal(content.letter.signature, "");
+  assert.equal(content.letter.ps, "");
   assert.equal(content.finale.signature, "Tyson");
+
+  const expectedLetter =
+    "Gửi người anh yêu nhất trên đời, Hong bít là thời gian qua với Dòi như nào chứ với a nó cứ như hôm qua á, a không biết là từ khi nào mà a thật sự biết yêu biết nhớ một người đến vậy. Lúc a với e mới quen biết nhau a là con người khác và e cũng thế, a từng là một thằng nhóc và e cx chỉ là một người đi ngang qua đời a thôi. Có thể hôm ấy nếu mà a hong có mạnh dạng kiếm e thì a đã bỏ lỡ em rồi. A chưa bao giờ yêu ai đến vậy và nó làm a khóc rất nhiều luôn khi mà a nghĩ tới ngày a được cưới Dòi vì ngày hôm ấy a biết là a đã chọn đúng người. A nghĩ là ani 1 năm thì lần này chỉ mới lần 2 a trải qua nhma có một cái gì đó bằng một cách nào đó lại làm a muốn làm lần này lần cuối và phải là lần thật đáng nhớ á. A thì hay có những tin nhắn mà gửi e mà làm Dòi cảm động hay vui lắm nên a nghĩ lần này nó sẽ khác vì a nghĩ là nếu mà a cứ nói những cái đó sẽ làm cho e chán :))) nhma dù tui biết bạn không chán nhma tui nghĩ nội dung ani 1 năm nên khác. Cảm ơn e đã chọn a, cảm ơn e vì tất cả, cảm ơn vì ngày hôm đó đã chọn a cảm ơn e vì ngày hôm đó đã không từ chối a cảm ơn e vì ngày hôm đó đã nói chuyện với a và cứu vớt một thằng bé mà tưởng là có lẽ nó chết thì mọi thứ sẽ kết thúc. A rất biết ơn Dòi vì a có thể tự tin nói là dù ngày hôm đó ai đến cx đc nhma khi e đến thì nó đã rất khác vì e giúp a tự tìm thấy lại chính bản thân mình và mọi thứ a có thể làm bây giờ sẽ không có nếu mà không có em đồng hành nên a mong a có thể đồng hành cùng e trong khoảng thời gian còn lại của đời a và e. A yêu vợ nhiều lắm á a cũng rất thw e và cảm ơn e mong là e sẽ tiếp tục ở bên tui và cái gì tệ nói sau là nhớ nghe lời tui á chứ ko tui quánh đít đó cứ thích cãi tui là nhiều nha :))) Yêu bạn Dòi nhiều lắm lun áaaaa!";
+  const letterText = [content.letter.salutation, ...content.letter.paragraphs, content.letter.closing]
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+  assert.equal(letterText, expectedLetter, "the letter should match the exact Vietnamese text");
+  assert.equal(content.letter.salutation, "Gửi người anh yêu nhất trên đời,");
   assert.equal(content.site.cover.footnote.includes("Tyson"), true);
 
   const copy = JSON.stringify(content);

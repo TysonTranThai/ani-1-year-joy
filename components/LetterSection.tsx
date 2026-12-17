@@ -60,12 +60,14 @@ export default function LetterSection({ letter, site }: LetterSectionProps) {
               ))}
             </div>
 
-            <div className="letter-signoff">
-              <p className="letter-closing">{letter.closing}</p>
-              <p className="letter-signature">{letter.signature}</p>
-            </div>
+            {letter.closing || letter.signature ? (
+              <div className="letter-signoff">
+                {letter.closing ? <p className="letter-closing">{letter.closing}</p> : null}
+                {letter.signature ? <p className="letter-signature">{letter.signature}</p> : null}
+              </div>
+            ) : null}
 
-            <p className="letter-ps">{letter.ps}</p>
+            {letter.ps ? <p className="letter-ps">{letter.ps}</p> : null}
 
             <span className="letter-fold" aria-hidden="true" />
             <WaxSeal className="letter-seal" size={92} />
