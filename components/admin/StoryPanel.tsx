@@ -25,7 +25,7 @@ export function StoryPanel({ content, update }: EditorPanelProps) {
       <PanelIntro
         eyebrow="Page four"
         title="Our story timeline"
-        description="Your real story: December 13 at the Christmas fair, the confession five days later, your first date on December 19, your first hug and kiss, the secret sleepover, and your first anniversary."
+        description="Your real story: December 13 at the Christmas fair, the confession five days later, your first date on December 19, your first hug and kiss, and your first anniversary."
       />
 
       <SubCard title="Timeline headings">

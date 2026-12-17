@@ -26,7 +26,7 @@ test("storybook is a natural sequence of memory pages, not numbered chapters", (
   const raw = fs.readFileSync(path.join(process.cwd(), "content", "storybook.json"), "utf8");
   assert.equal(/chapter/i.test(raw), false, "storybook must not contain chapter numbering or titles");
   assert.equal("chapters" in book, false);
-  assert.equal(book.pages.length, 20);
+  assert.equal(book.pages.length, 19);
   assert.equal(book.pages.filter((page) => page.isFinale).length, 1);
   assert.equal(book.pages[book.pages.length - 1].isFinale, true);
   assert.equal(new Set(book.pages.map((page) => page.id)).size, book.pages.length);
@@ -111,15 +111,14 @@ test("storybook uses the real details of our story", () => {
   assert.match(allText, /first hug was shy/);
   assert.match(allText, /And warm/);
   assert.match(allText, /first kiss was shy too/);
-  assert.match(allText, /parents were in Korea/);
-  assert.match(allText, /secretly came over for a sleepover/);
-  assert.match(allText, /so much fun/);
-  assert.match(allText, /my favorite memory with you/);
   assert.match(allText, /December 18, 2025/);
   assert.match(allText, /December 19, 2025/);
+  for (const phrase of [/sleepover/i, /korea/i, /secretly came over/i, /parents were/i]) {
+    assert.equal(phrase.test(allText), false, `storybook should not mention ${phrase}`);
+  }
 });
 
-test("first date, first hug and kiss, and sleepover pages state only the facts and do not use unrelated photos", () => {
+test("first date and first hug and kiss pages state only the facts and do not use unrelated photos", () => {
   const book = getStorybook();
   const byId = (id: string) => {
     const page = book.pages.find((item) => item.id === id);
@@ -137,8 +136,11 @@ test("first date, first hug and kiss, and sleepover pages state only the facts a
   assert.equal(shyFirsts.note ?? "", "");
   assert.equal(shyFirsts.photos.length, 0, "photo booth photos are not first hug or first kiss photos");
 
-  const sleepover = byId("secret-sleepover");
-  assert.equal(sleepover.photos.length, 0, "photo booth photos are not sleepover photos");
+  assert.equal(
+    book.pages.some((page) => page.id === "secret-sleepover"),
+    false,
+    "the sleepover page should be removed",
+  );
 
   const raw = fs.readFileSync(path.join(process.cwd(), "content", "storybook.json"), "utf8").toLowerCase();
   for (const phrase of [
@@ -175,6 +177,12 @@ test("storybook pages keep memories only, without invented commentary", () => {
     "okay, my turn",
     "our little bears and that print",
     "best lunch break i've ever had",
+    "sleepover",
+    "korea",
+    "secretly came over",
+    "parents were in korea",
+    "the night you came over",
+    "favorite memory",
   ];
   for (const phrase of invented) {
     assert.equal(raw.includes(phrase), false, `storybook should not contain invented commentary: "${phrase}"`);

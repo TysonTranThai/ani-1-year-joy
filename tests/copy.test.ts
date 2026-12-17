@@ -41,10 +41,9 @@ test("scrapbook content uses Tyson's name and real facts", () => {
   assert.match(copy, /Instagram/);
   assert.match(copy, /December 18/);
   assert.match(copy, /December 19/);
-  assert.match(copy, /Korea/);
-  assert.match(copy, /secretly came over/);
-  assert.match(copy, /so much fun/);
-  assert.match(copy, /favorite memory/);
+  for (const phrase of ["Korea", "sleepover", "secretly came over", "parents were in Korea", "favorite memory", "the night you came over"]) {
+    assert.equal(copy.toLowerCase().includes(phrase.toLowerCase()), false, `guest content should not mention "${phrase}"`);
+  }
   assert.match(copy, /first hug/);
   assert.match(copy, /first kiss/);
   assert.equal(content.chats.shots.length, 2, "the two real chat screenshots stay in place");
@@ -122,6 +121,14 @@ test("all guest copy avoids artificial or generic romantic phrases", () => {
     "okay, my turn",
     "our little bears and that print",
     "best lunch break i've ever had",
+    "sleepover",
+    "secretly came over",
+    "parents were in korea",
+    "the night you came over",
+    "one night only",
+    "our secret sleepover",
+    "favorite memory with you",
+    "that secret sleepover",
   ];
   for (const phrase of banned) {
     assert.equal(copy.includes(phrase), false, `guest copy should not use "${phrase}"`);
@@ -158,8 +165,7 @@ test("interface labels are short, clear and match the sections", () => {
   const nav = read("components/SiteNav.tsx");
   assert.match(nav, /label: "Chats"/);
   assert.match(nav, /label: "Photos"/);
-  assert.match(nav, /label: "Sleepover"/);
-  assert.equal(nav.includes("Our Night"), false);
+  assert.equal(/sleepover|night/i.test(nav), false, "navigation should not have a sleepover section");
   assert.equal(nav.includes("Texts"), false);
 
   const gate = read("components/UnlockGate.tsx");

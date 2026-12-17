@@ -16,7 +16,7 @@ function newStoryPhoto(prefix: string, caption: string, alt: string): StoryPhoto
 }
 
 export function ChaptersPanel({ content, update }: EditorPanelProps) {
-  const { beginning, fiveDays, firsts, night } = content;
+  const { beginning, fiveDays, firsts } = content;
 
   function addBeginningPhoto() {
     update((draft) => {
@@ -45,8 +45,8 @@ export function ChaptersPanel({ content, update }: EditorPanelProps) {
     <div className="admin-panel">
       <PanelIntro
         eyebrow="The chapters in between"
-        title="Our beginning, five days, memories & our night"
-        description="These pages hold the heart of your story: December 13 at the Christmas fair, the five days before the confession, a few sweet memories of the two of you, and the secret sleepover."
+        title="Our beginning, five days & memories"
+        description="These pages hold the heart of your story: December 13 at the Christmas fair, the five days before the confession, and a few sweet memories of the two of you."
       />
 
       {/* ---------- Our beginning ---------- */}
@@ -189,56 +189,6 @@ export function ChaptersPanel({ content, update }: EditorPanelProps) {
             </RepeaterCard>
           ))}
           <AddButton label="Add a memory" onClick={addFirstItem} disabled={firsts.items.length >= 4} />
-        </div>
-      </section>
-
-      {/* ---------- Our favorite night ---------- */}
-      <SubCard title="Our favorite night · the secret sleepover" description="A warm, cozy page for the night Joy secretly came over.">
-        <TextInput label="Eyebrow" value={night.eyebrow} onChange={(value) => update((draft) => { draft.night.eyebrow = value; })} maxLength={120} />
-        <TextInput label="Title" value={night.title} onChange={(value) => update((draft) => { draft.night.title = value; })} maxLength={140} />
-        <TextArea label="Subtitle" value={night.subtitle} onChange={(value) => update((draft) => { draft.night.subtitle = value; })} rows={2} maxLength={500} wide />
-        <TextInput label="Window label" value={night.whenLabel} onChange={(value) => update((draft) => { draft.night.whenLabel = value; })} maxLength={80} />
-        <TextInput label="Window note (where your parents were)" value={night.whenText} onChange={(value) => update((draft) => { draft.night.whenText = value; })} maxLength={500} />
-        <TextInput label="Ticket label" value={night.ticketLabel} onChange={(value) => update((draft) => { draft.night.ticketLabel = value; })} maxLength={60} />
-        <TextInput label="Ticket title" value={night.ticketTitle} onChange={(value) => update((draft) => { draft.night.ticketTitle = value; })} maxLength={140} />
-        <TextInput label="Ticket small line" value={night.ticketNote} onChange={(value) => update((draft) => { draft.night.ticketNote = value; })} maxLength={240} />
-        <TextInput label="Closing handwritten line" value={night.closingNote} onChange={(value) => update((draft) => { draft.night.closingNote = value; })} maxLength={400} wide />
-      </SubCard>
-
-      <section className="admin-subcard">
-        <div className="admin-subcard-head">
-          <h3>Sleepover story paragraphs ({night.paragraphs.length})</h3>
-          <p>Keep only what really happened. Do not add details that are not true.</p>
-        </div>
-        <div className="admin-stack">
-          {night.paragraphs.map((paragraph, index) => (
-            <RepeaterCard
-              key={index}
-              index={index}
-              title="Paragraph"
-              subtitle={`${paragraph.length} characters`}
-              canRemove={night.paragraphs.length > 1}
-              canMoveUp={index > 0}
-              canMoveDown={index < night.paragraphs.length - 1}
-              onMoveUp={() => update((draft) => moveItem(draft.night.paragraphs, index, -1))}
-              onMoveDown={() => update((draft) => moveItem(draft.night.paragraphs, index, 1))}
-              onRemove={() => update((draft) => { draft.night.paragraphs.splice(index, 1); })}
-            >
-              <TextArea
-                label={`Paragraph ${index + 1}`}
-                value={paragraph}
-                onChange={(value) => update((draft) => { draft.night.paragraphs[index] = value; })}
-                rows={3}
-                maxLength={900}
-                wide
-              />
-            </RepeaterCard>
-          ))}
-          <AddButton
-            label="Add a paragraph"
-            disabled={night.paragraphs.length >= 4}
-            onClick={() => update((draft) => { draft.night.paragraphs.push("Write the next line here."); })}
-          />
         </div>
       </section>
     </div>

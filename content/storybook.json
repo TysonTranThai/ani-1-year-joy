@@ -155,16 +155,6 @@
       "photos": []
     },
     {
-      "id": "secret-sleepover",
-      "layout": "portrait",
-      "tone": "white",
-      "text": [
-        "My parents were in Korea, so you secretly came over for a sleepover.",
-        "We had so much fun. It's my favorite memory with you."
-      ],
-      "photos": []
-    },
-    {
       "id": "dressed-up",
       "layout": "trio",
       "tone": "cream",
@@ -373,7 +363,7 @@
     "date": "December 18, 2026",
     "text": [
       "Joy, I'm really glad I walked over to you at that Christmas fair.",
-      "Thank you for this whole year. The photo booths, the café selfies, the hugs and kisses, and that secret sleepover while my parents were in Korea. I've had so much fun with you.",
+      "Thank you for this whole year. The photo booths, the café selfies, and the hugs and kisses. I've had so much fun with you.",
       "And I'm excited for everything after this too. More dates, more photos, and a lot more days with you. I can't wait."
     ],
     "finalLine": "Happy anniversary, Joy. I love you.",

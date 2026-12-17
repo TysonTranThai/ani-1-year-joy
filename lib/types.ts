@@ -178,20 +178,6 @@ export interface FirstsContent {
   items: FirstItem[];
 }
 
-export interface NightContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  whenLabel: string;
-  whenText: string;
-  paragraphs: string[];
-  ticketLabel: string;
-  ticketTitle: string;
-  ticketNote: string;
-  closingNote: string;
-  placeholder: boolean;
-}
-
 export interface SongItem {
   id: string;
   title: string;
@@ -261,7 +247,6 @@ export interface SiteContentDocument {
   beginning: BeginningContent;
   fiveDays: FiveDaysContent;
   firsts: FirstsContent;
-  night: NightContent;
   chats: ChatsContent;
   music: MusicContent;
   reasons: ReasonsContent;

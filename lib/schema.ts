@@ -242,20 +242,6 @@ export function recomputePlaceholders(content: SiteContentDocument): SiteContent
   const firstsPlaceholder =
     hasBracketIn([content.firsts.eyebrow, content.firsts.title, content.firsts.subtitle]) ||
     firstItems.some((item) => item.placeholder);
-  const nightPlaceholder =
-    hasBracketIn([
-      content.night.eyebrow,
-      content.night.title,
-      content.night.subtitle,
-      content.night.whenLabel,
-      content.night.whenText,
-      content.night.ticketLabel,
-      content.night.ticketTitle,
-      content.night.ticketNote,
-      content.night.closingNote,
-      ...content.night.paragraphs,
-    ]);
-
   return {
     ...content,
     letter: { ...content.letter, placeholder: letterPlaceholder },
@@ -276,7 +262,6 @@ export function recomputePlaceholders(content: SiteContentDocument): SiteContent
       items: firstItems,
       placeholder: firstsPlaceholder,
     },
-    night: { ...content.night, placeholder: nightPlaceholder },
     chats: {
       ...content.chats,
       shots: chatShots,
@@ -300,7 +285,6 @@ export function contentHasPlaceholders(content: SiteContentDocument): boolean {
     content.beginning.placeholder ||
     content.fiveDays.placeholder ||
     content.firsts.placeholder ||
-    content.night.placeholder ||
     content.chats.placeholder ||
     content.music.placeholder ||
     content.reasons.placeholder ||
@@ -516,21 +500,6 @@ export function validateContent(input: unknown): ValidationResult {
       items: firstItems,
     };
 
-    const nightRaw = record(root.night, "night");
-    const night = {
-      eyebrow: cleanText(nightRaw.eyebrow, "night.eyebrow", 1, 120),
-      title: cleanText(nightRaw.title, "night.title", 1, 140),
-      subtitle: cleanText(nightRaw.subtitle, "night.subtitle", 1, 500),
-      whenLabel: cleanText(nightRaw.whenLabel, "night.whenLabel", 1, 80),
-      whenText: cleanText(nightRaw.whenText, "night.whenText", 1, 500),
-      paragraphs: stringArray(nightRaw.paragraphs, "night.paragraphs", 1, 4, 900),
-      ticketLabel: cleanText(nightRaw.ticketLabel, "night.ticketLabel", 1, 60),
-      ticketTitle: cleanText(nightRaw.ticketTitle, "night.ticketTitle", 1, 140),
-      ticketNote: cleanText(nightRaw.ticketNote, "night.ticketNote", 1, 240),
-      closingNote: cleanText(nightRaw.closingNote, "night.closingNote", 1, 400),
-      placeholder: false,
-    };
-
     const chatsRaw = record(root.chats, "chats");
     const shotsRaw = chatsRaw.shots;
     if (!Array.isArray(shotsRaw)) throw new FieldError("chats.shots must be a list.");
@@ -651,7 +620,6 @@ export function validateContent(input: unknown): ValidationResult {
       beginning,
       fiveDays,
       firsts,
-      night,
       chats,
       music,
       reasons,

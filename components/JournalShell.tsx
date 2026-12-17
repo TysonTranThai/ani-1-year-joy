@@ -15,7 +15,6 @@ import FiveDaysSection from "./FiveDaysSection";
 import HeroSection from "./HeroSection";
 import LetterSection from "./LetterSection";
 import MusicSection from "./MusicSection";
-import NightSection from "./NightSection";
 import ReasonsSection from "./ReasonsSection";
 import ScrapbookMusicProvider from "./ScrapbookMusicProvider";
 import SiteFooter from "./SiteFooter";
@@ -120,7 +119,6 @@ export default function JournalShell({
           <FirstsSection firsts={content.firsts} />
           <ChatsSection chats={content.chats} />
           <AlbumSection album={content.album} partnerName={content.site.partnerName} />
-          <NightSection night={content.night} />
           <MusicSection
             music={content.music}
             partnerName={content.site.partnerName}

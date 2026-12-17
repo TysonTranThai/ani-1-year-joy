@@ -94,8 +94,7 @@ function tabStillHasSamples(tab: TabId, content: SiteContentDocument): boolean {
       return (
         content.beginning.placeholder ||
         content.fiveDays.placeholder ||
-        content.firsts.placeholder ||
-        content.night.placeholder
+        content.firsts.placeholder
       );
     case "chats":
       return content.chats.placeholder;

@@ -10,7 +10,6 @@ const LINKS = [
   { id: "firsts", label: "Memories" },
   { id: "chats", label: "Chats" },
   { id: "album", label: "Photos" },
-  { id: "night", label: "Sleepover" },
   { id: "songs", label: "Songs" },
   { id: "reasons", label: "Reasons" },
   { id: "letter", label: "Letter" },

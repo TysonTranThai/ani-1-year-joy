@@ -83,12 +83,11 @@ test("default Joy content is valid with real photos and real chat screenshots", 
   assert.equal(doc.site.anniversaryDate, "2026-12-18");
   assert.equal(doc.site.timezone, "Asia/Ho_Chi_Minh");
   assert.equal(doc.album.photos.length, 19);
-  assert.equal(doc.timeline.milestones.length, 8);
+  assert.equal(doc.timeline.milestones.length, 7);
   assert.equal(doc.beginning.photos.length, 3);
   assert.equal(doc.beginning.paragraphs.length, 3);
   assert.equal(doc.fiveDays.placeholder, false);
   assert.equal(doc.firsts.items.length, 3);
-  assert.equal(doc.night.paragraphs.length, 3);
   assert.equal(doc.chats.shots.length, 2);
   assert.equal(doc.music.songs.length, 5);
   assert.equal(doc.reasons.items.length, 8);
@@ -97,7 +96,6 @@ test("default Joy content is valid with real photos and real chat screenshots", 
   assert.equal(doc.timeline.placeholder, false);
   assert.equal(doc.beginning.placeholder, false);
   assert.equal(doc.firsts.placeholder, false);
-  assert.equal(doc.night.placeholder, false);
   assert.equal(doc.chats.placeholder, false);
   assert.equal(doc.music.placeholder, false);
   assert.equal(doc.reasons.placeholder, false);
@@ -135,8 +133,6 @@ test("placeholder flags cannot be cleared by a client while sample media remains
   doc.firsts.items[0].photo.placeholder = false;
   doc.fiveDays.placeholder = false;
   doc.fiveDays.note = "[Draft note]";
-  doc.night.placeholder = false;
-  doc.night.title = "[Draft title]";
   doc.timeline.placeholder = true;
   doc.timeline.milestones.forEach((m) => (m.placeholder = true));
   doc.chats.placeholder = false;
@@ -158,7 +154,6 @@ test("placeholder flags cannot be cleared by a client while sample media remains
   assert.equal(result.content.firsts.items[0].placeholder, true);
   assert.equal(result.content.firsts.items[0].photo.placeholder, true);
   assert.equal(result.content.fiveDays.placeholder, true);
-  assert.equal(result.content.night.placeholder, true);
   assert.equal(result.content.chats.placeholder, true);
   assert.equal(result.content.chats.shots[0].placeholder, true);
   assert.equal(result.content.letter.placeholder, false);
@@ -206,7 +201,6 @@ test("a fully personalized journal clears every placeholder flag and the sample 
   assert.equal(doc.fiveDays.placeholder, false);
   assert.equal(doc.firsts.placeholder, false);
   assert.equal(doc.firsts.items.every((item) => !item.placeholder && !item.photo.placeholder), true);
-  assert.equal(doc.night.placeholder, false);
   assert.equal(doc.chats.placeholder, false);
   assert.equal(doc.chats.shots.every((shot) => !shot.placeholder), true);
   assert.equal(doc.music.placeholder, false);

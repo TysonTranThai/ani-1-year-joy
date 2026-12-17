@@ -47,7 +47,7 @@
     "paragraphs": [
       "I keep thinking about the Christmas fair. You were there promoting Apollo, I was a student volunteer at my school, and I thought you were really cute. At lunch I finally walked over and talked to you. We swapped Instagram accounts, and I'm really glad I did.",
       "Five days later, on December 18, I told you I liked you. That date became our anniversary.",
-      "We went on our first date on December 19. Our first hug was shy, and warm. Our first kiss was shy too. And there was the sleepover while my parents were in Korea. You secretly came over, and it became my favorite memory with you.",
+      "We went on our first date on December 19. Our first hug was shy, and warm. Our first kiss was shy too.",
       "I like how cute, clingy, playful, happy, and romantic you are. I like how much you love sea lions and cute little animals. You make normal days better just by being there.",
       "I'm excited for more dates, more photos, and more days with you. Happy first anniversary, Joy."
     ],
@@ -296,14 +296,6 @@
         "placeholder": false
       },
       {
-        "id": "moment-7",
-        "icon": "home",
-        "date": "My favorite memory",
-        "title": "The secret sleepover",
-        "text": "My parents were in Korea, so you secretly came over. We had a sleepover and it was so much fun. It's still my favorite memory with you.",
-        "placeholder": false
-      },
-      {
         "id": "moment-8",
         "icon": "ring",
         "date": "December 18, 2026",
@@ -416,23 +408,6 @@
         }
       }
     ]
-  },
-  "night": {
-    "eyebrow": "My favorite memory",
-    "title": "The night you came over",
-    "subtitle": "My parents were in Korea. You secretly came over for a sleepover.",
-    "whenLabel": "The secret sleepover",
-    "whenText": "My parents were in Korea.",
-    "paragraphs": [
-      "My parents were in Korea, so you secretly came over to my house.",
-      "We had a sleepover and it was so much fun.",
-      "It's still my favorite memory with you. I'm glad you came over."
-    ],
-    "ticketLabel": "One night only",
-    "ticketTitle": "Our secret sleepover",
-    "ticketNote": "Our little secret",
-    "closingNote": "One of my favorite nights. Let's do it again when they're away.",
-    "placeholder": false
   },
   "chats": {
     "eyebrow": "December 13, 2025",
