@@ -1,0 +1,28 @@
+{
+  "trackTitle": "Sweet",
+  "trackArtist": "Cigarettes After Sex",
+  "youtubeId": "pZ31pyTZdh0",
+  "startSeconds": 40,
+  "durationSeconds": 292,
+  "defaultVolume": 45,
+  "startHint": "Starts at 0:40, at the chorus: “It's so sweet, knowing that you love me…”",
+  "sourceNote": "Plays from the official Cigarettes After Sex video. No song files are stored on this site.",
+  "labels": {
+    "eyebrow": "Background song",
+    "play": "Play music",
+    "pause": "Pause music",
+    "mute": "Mute music",
+    "unmute": "Unmute music",
+    "volume": "Volume",
+    "seek": "Change where Sweet plays",
+    "videoOpen": "Show the music video",
+    "videoClose": "Hide the music video",
+    "videoTitle": "Sweet by Cigarettes After Sex",
+    "loading": "Loading the song…",
+    "blocked": "Tap play to start",
+    "unavailable": "The song can't play here",
+    "unavailableNote": "The player didn't load. Try refreshing the page.",
+    "mutedLabel": "Muted",
+    "featuredBadge": "Plays here"
+  }
+}

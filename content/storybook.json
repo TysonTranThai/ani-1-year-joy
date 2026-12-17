@@ -1,0 +1,465 @@
+{
+  "cover": {
+    "kicker": "I made this for you",
+    "title": "Our Little Story",
+    "subtitle": "Just us, and the things I remember.",
+    "dedication": "For Joy.",
+    "date": "18 December 2026",
+    "openLabel": "Open it",
+    "hint": "Tap the book, go on",
+    "footnote": "From Tyson · 18.12.2026"
+  },
+  "controls": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "pause": "Pause auto page turns",
+    "resume": "Resume auto page turns",
+    "skip": "Skip to videos",
+    "pageOf": "Page {current} of {total}"
+  },
+  "pages": [
+    {
+      "id": "title",
+      "layout": "title",
+      "tone": "blush",
+      "title": "Our Little Story",
+      "text": ["Just us, and the things I remember."],
+      "note": "For Joy.",
+      "date": "18 December 2026",
+      "photos": []
+    },
+    {
+      "id": "intro",
+      "layout": "intro",
+      "tone": "cream",
+      "text": [
+        "I'm not great at saying this kind of thing out loud, so I made you this instead. It's just us: the Christmas fair, our first texts, and all the photos after that.",
+        "Some pages are mostly pictures. Some have a bit more to read. Go slow, okay?"
+      ],
+      "note": "I had fun making this. I hope you like it.",
+      "photos": []
+    },
+    {
+      "id": "the-fair",
+      "layout": "portrait",
+      "tone": "white",
+      "date": "December 13, 2025",
+      "text": [
+        "You were at the Christmas fair promoting Apollo, and I was volunteering at my school.",
+        "I thought you were really cute. Like, really cute. So near the end of the fair, during lunch, I finally walked over and talked to you."
+      ],
+      "note": "Glad I didn't chicken out.",
+      "photos": [
+        {
+          "src": "/images/joy/apollo-joy-mirror.webp",
+          "alt": "Joy in her blue Apollo shirt, taking a mirror selfie with a peace sign",
+          "ratio": "portrait"
+        }
+      ]
+    },
+    {
+      "id": "the-hello",
+      "layout": "letter-photos",
+      "tone": "cream",
+      "text": [
+        "We talked for a bit and swapped Instagram accounts. Then we started texting.",
+        "Took me long enough to walk over."
+      ],
+      "photos": [
+        {
+          "src": "/images/joy/apollo-joy-escalator.webp",
+          "alt": "Joy on an escalator in her blue Apollo shirt",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/apollo-joy-close.webp",
+          "alt": "Close-up of Joy giving side-eye in a blue shirt",
+          "ratio": "landscape"
+        }
+      ]
+    },
+    {
+      "id": "first-messages",
+      "layout": "chat",
+      "tone": "white",
+      "text": [
+        "Our real first messages. I really went straight to the point, huh?"
+      ],
+      "photos": [
+        {
+          "src": "/images/joy/chat-first-hello.webp",
+          "alt": "Instagram messages from our first conversation: I said hi, told Joy she was cute, asked if she had a boyfriend, and asked to get to know her",
+          "ratio": "tall",
+          "uncropped": true
+        }
+      ],
+      "bubbles": [
+        { "side": "them", "text": "Haii chị" },
+        { "side": "them", "text": "Nãy e có thấy chị dthw á" },
+        { "side": "them", "text": "Chị có ny chưa" },
+        { "side": "her", "text": "Haha thanks em nhaaa" },
+        { "side": "her", "text": "Chị ch nè" },
+        { "side": "them", "text": "Thế cho e xin lm quen đc hong ạ" }
+      ]
+    },
+    {
+      "id": "still-texting",
+      "layout": "chat",
+      "tone": "blush",
+      "text": [
+        "And then we just kept talking. You asked if I was scared of the age gap. I said no."
+      ],
+      "photos": [
+        {
+          "src": "/images/joy/chat-still-texting.webp",
+          "alt": "More Instagram messages from December 13, 2025: apologies for late replies, a question about our age gap, and messages back and forth",
+          "ratio": "tall",
+          "uncropped": true
+        }
+      ],
+      "bubbles": [
+        { "side": "her", "text": "Sorry em nhìu huhu ig kh báo tin nhắn 😭" },
+        { "side": "her", "text": "Em có sợ lớn quá hong z 😭" },
+        { "side": "them", "text": "Dạ hong ạaa" },
+        { "side": "them", "text": "E sợ chị hong thèm care e nữa á =))" },
+        { "side": "them", "text": "Sorri chị e rep trễ quá" },
+        { "side": "them", "text": "Nay e đi vũng tàu vs thg sáng đòi chôm cappi chị 🤣" },
+        { "side": "them", "text": "Nên e hong cầm đt trưa đến giờ" }
+      ]
+    },
+    {
+      "id": "five-days",
+      "layout": "letter",
+      "tone": "rose",
+      "date": "December 18, 2025",
+      "text": [
+        "Five days after we met, I told you I liked you.",
+        "December 18 became our day. Now it's our anniversary."
+      ],
+      "note": "I'd do it all again.",
+      "photos": []
+    },
+    {
+      "id": "first-date",
+      "layout": "portrait",
+      "tone": "cream",
+      "date": "December 19, 2025",
+      "text": [
+        "We went on our first date together."
+      ],
+      "photos": []
+    },
+    {
+      "id": "shy-firsts",
+      "layout": "letter",
+      "tone": "blush",
+      "text": [
+        "Our first hug was shy. And warm.",
+        "Our first kiss was shy too."
+      ],
+      "photos": []
+    },
+    {
+      "id": "secret-sleepover",
+      "layout": "portrait",
+      "tone": "white",
+      "text": [
+        "My parents were in Korea, so you secretly came over for a sleepover.",
+        "We had so much fun. It's my favorite memory with you."
+      ],
+      "note": "Don't tell my parents.",
+      "photos": []
+    },
+    {
+      "id": "dressed-up",
+      "layout": "trio",
+      "tone": "cream",
+      "text": [],
+      "note": "We clean up okay, huh?",
+      "photos": [
+        {
+          "src": "/images/joy/dance-formal.webp",
+          "alt": "Formal dance full-length photo of Joy and me holding hands",
+          "ratio": "portrait"
+        },
+        {
+          "src": "/images/joy/dance-green-lights.webp",
+          "alt": "Couple selfie under green lights",
+          "ratio": "square"
+        },
+        {
+          "src": "/images/joy/dance-blue-lights.webp",
+          "alt": "Couple selfie under blue lights",
+          "ratio": "square"
+        }
+      ]
+    },
+    {
+      "id": "car-hands",
+      "layout": "duo",
+      "tone": "blush",
+      "text": [],
+      "photos": [
+        {
+          "src": "/images/joy/car-hands-blue.webp",
+          "alt": "Holding hands in the car, blue sleeve and grey pants",
+          "ratio": "portrait"
+        },
+        {
+          "src": "/images/joy/car-hands-red.webp",
+          "alt": "Holding hands in the car, red hoodie and blue jeans",
+          "ratio": "portrait"
+        }
+      ]
+    },
+    {
+      "id": "playful-us",
+      "layout": "trio",
+      "tone": "white",
+      "text": [],
+      "note": "We take photos very seriously.",
+      "photos": [
+        {
+          "src": "/images/joy/selfie-playful-low.webp",
+          "alt": "Low-angle selfie of Joy and me looking down at the camera",
+          "ratio": "portrait"
+        },
+        {
+          "src": "/images/joy/selfie-funny-faces.webp",
+          "alt": "Close-up selfie of Joy and me making pouty faces",
+          "ratio": "square"
+        },
+        {
+          "src": "/images/joy/candid-topdown-caps.webp",
+          "alt": "Top-down photo of Joy in a cap hugging me outside",
+          "ratio": "square"
+        }
+      ]
+    },
+    {
+      "id": "closeups",
+      "layout": "moodboard",
+      "tone": "cream",
+      "text": [],
+      "note": "My camera roll is mostly your face. I'm not complaining.",
+      "photos": [
+        {
+          "src": "/images/joy/joy-closeup-glasses.webp",
+          "alt": "Close-up of Joy's eye and glasses",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/joy-closeup-lips.webp",
+          "alt": "Close-up of Joy's face, lips and glasses",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/joy-upside-down.webp",
+          "alt": "Close-up of Joy making a kissy face in her glasses",
+          "ratio": "square"
+        },
+        {
+          "src": "/images/joy/collage-of-us.webp",
+          "alt": "A collage of eight selfies of Joy and me",
+          "ratio": "tall",
+          "uncropped": true
+        }
+      ]
+    },
+    {
+      "id": "little-hellos",
+      "layout": "duo",
+      "tone": "white",
+      "text": [],
+      "note": "Okay, my turn.",
+      "photos": [
+        {
+          "src": "/images/joy/sender-lake.webp",
+          "alt": "Me, taking a selfie by the water",
+          "ratio": "portrait"
+        },
+        {
+          "src": "/images/joy/sender-selfie.webp",
+          "alt": "Low-angle selfie of me in a dark jacket and glasses",
+          "ratio": "tall"
+        }
+      ]
+    },
+    {
+      "id": "little-things",
+      "layout": "keepsakes",
+      "tone": "blush",
+      "text": [],
+      "note": "Our little bears and that print with two hugs on it.",
+      "photos": [
+        {
+          "src": "/images/joy/handwritten-print.webp",
+          "alt": "Printed note with two black-and-white photos of Joy and me hugging and a handwritten quote",
+          "ratio": "tall",
+          "uncropped": true
+        },
+        {
+          "src": "/images/joy/plush-bears.webp",
+          "alt": "Two fuzzy bear pouches, one pink and one tan with a blue bow",
+          "ratio": "landscape"
+        }
+      ]
+    },
+    {
+      "id": "photo-booth-days",
+      "layout": "strips",
+      "tone": "cream",
+      "text": [],
+      "photos": [
+        {
+          "src": "/images/joy/photo-booth-strip.webp",
+          "alt": "Printed photo booth strip from June 24, 2026",
+          "ratio": "tall",
+          "uncropped": true
+        },
+        {
+          "src": "/images/joy/photobooth-christmas-strip.webp",
+          "alt": "Christmas photo booth strip from December 25, 2025 with Happy Birthday frames and a navy beret",
+          "ratio": "tall",
+          "uncropped": true
+        },
+        {
+          "src": "/images/joy/high-angle-grid.webp",
+          "alt": "High Angle photo booth grid of Joy and me in white shirts against blue stars",
+          "ratio": "tall",
+          "uncropped": true
+        }
+      ]
+    },
+    {
+      "id": "cafe-days",
+      "layout": "duo",
+      "tone": "cream",
+      "text": [],
+      "photos": [
+        {
+          "src": "/images/joy/cafe-caps-selfie.webp",
+          "alt": "Joy in a navy cap and me sitting together at a café",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/cafe-close-selfie.webp",
+          "alt": "Close-up café selfie of Joy and me making pouty faces",
+          "ratio": "portrait"
+        }
+      ]
+    },
+    {
+      "id": "photo-booth-hugs",
+      "layout": "moodboard",
+      "tone": "blush",
+      "text": [],
+      "photos": [
+        {
+          "src": "/images/joy/photobooth-hug.webp",
+          "alt": "Photo booth hug with Joy's face hidden against my shoulder",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/cheek-kiss-photobooth.webp",
+          "alt": "Me kissing Joy's cheek in the photo booth",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/photobooth-cozy-hug.webp",
+          "alt": "Joy and I sharing a close, cozy hug in the photo booth",
+          "ratio": "landscape"
+        },
+        {
+          "src": "/images/joy/photobooth-holding-hands.webp",
+          "alt": "Joy and I holding hands and looking at each other in the photo booth",
+          "ratio": "landscape"
+        }
+      ]
+    }
+  ],
+  "finale": {
+    "id": "finale",
+    "title": "One year with you",
+    "date": "December 18, 2026",
+    "text": [
+      "Joy, I'm really glad I walked over to you at that Christmas fair. A year later, that's still the best lunch break I've ever had.",
+      "Thank you for this whole year. The photo booths, the café selfies, the hugs and kisses, and that secret sleepover while my parents were in Korea. I've had so much fun with you.",
+      "And I'm excited for everything after this too. More dates, more photos, and a lot more days with you. I can't wait."
+    ],
+    "finalLine": "Happy anniversary, Joy. I love you.",
+    "signature": "Tyson",
+    "nextLabel": "Watch our videos"
+  },
+  "videos": {
+    "eyebrow": "One last thing",
+    "title": "Our videos",
+    "subtitle": "All seven clips are here. They're silent, so just press play on whichever one you want.",
+    "silentLabel": "Silent",
+    "items": [
+      {
+        "id": "v1",
+        "src": "/videos/v1-photobooth-high-angle.mp4",
+        "poster": "/videos/posters/v1-photobooth-high-angle.webp",
+        "title": "High Angle",
+        "caption": "White shirts and blue stars.",
+        "duration": "0:27"
+      },
+      {
+        "id": "v2",
+        "src": "/videos/v2-formal-night.mp4",
+        "poster": "/videos/posters/v2-formal-night.webp",
+        "title": "All dressed up",
+        "caption": "Our formal night under the blue lights.",
+        "duration": "0:28"
+      },
+      {
+        "id": "v3",
+        "src": "/videos/v3-you-are-my-everything.mp4",
+        "poster": "/videos/posters/v3-you-are-my-everything.webp",
+        "title": "Collage of us",
+        "caption": "A photo collage of us from one of our videos.",
+        "duration": "0:28"
+      },
+      {
+        "id": "v4",
+        "src": "/videos/v4-one-month.mp4",
+        "poster": "/videos/posters/v4-one-month.webp",
+        "title": "One month",
+        "caption": "Our one-month anniversary clip.",
+        "duration": "0:13"
+      },
+      {
+        "id": "v5",
+        "src": "/videos/v5-photobooth-christmas.mp4",
+        "poster": "/videos/posters/v5-photobooth-christmas.webp",
+        "title": "Christmas photo booth",
+        "caption": "Photo booth frames from Christmas Day.",
+        "duration": "0:27"
+      },
+      {
+        "id": "v6",
+        "src": "/videos/v6-high-angle-bears.mp4",
+        "poster": "/videos/posters/v6-high-angle-bears.webp",
+        "title": "High Angle with the bears",
+        "caption": "The High Angle clip again, this time with our little bears.",
+        "duration": "0:15"
+      },
+      {
+        "id": "v7",
+        "src": "/videos/v7-hugs-and-kisses.mp4",
+        "poster": "/videos/posters/v7-hugs-and-kisses.webp",
+        "title": "Hugs and little kisses",
+        "caption": "Exactly what it says.",
+        "duration": "0:21"
+      }
+    ]
+  },
+  "ending": {
+    "eyebrow": "Before you go",
+    "title": "I made you a scrapbook too",
+    "text": "It has more photos, songs, reasons, and a letter from me. Go take a look when you're ready.",
+    "exploreLabel": "Open the scrapbook",
+    "replayLabel": "Replay our story"
+  }
+}

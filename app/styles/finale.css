@@ -1,0 +1,547 @@
+/* ---------- Finale / floral heart ---------- */
+
+.finale-section {
+  position: relative;
+  overflow: hidden;
+  padding: 5.5rem 0 0;
+  color: var(--cream-50);
+  background-color: #3e0c1a;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(142, 44, 68, 0.56), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(21, 4, 9, 0.85), transparent 60%),
+    linear-gradient(180deg, #521123 0%, #3a0b18 60%, #280710 100%);
+}
+
+.finale-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(247, 224, 191, 0.08) 1px, transparent 1.3px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 72%);
+}
+
+.finale-inner {
+  position: relative;
+  z-index: 5;
+  width: min(100% - 2.5rem, 780px);
+  margin-inline: auto;
+  padding-bottom: 5.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.finale-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: var(--gold-300);
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.finale-eyebrow svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+
+.floral-heart {
+  position: relative;
+  width: min(100%, 500px);
+  margin-top: 0.3rem;
+}
+
+.floral-heart-halo {
+  position: absolute;
+  inset: 8% 2% 6%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(233, 160, 125, 0.34), transparent 62%);
+  filter: blur(10px);
+}
+
+.floral-heart-beat {
+  position: relative;
+  transform-origin: 50% 54%;
+  filter: drop-shadow(0 26px 32px rgba(14, 2, 6, 0.45));
+  animation: floralHeartBeat 2.8s ease-in-out infinite;
+}
+
+.floral-heart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes floralHeartBeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.032); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.018); }
+  50% { transform: scale(1); }
+}
+
+.fh-sparkles {
+  animation: sparklePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes sparklePulse {
+  50% { opacity: 0.45; }
+}
+
+.floral-heart-center {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 64%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.floral-date-caption {
+  color: var(--gold-300);
+  font-family: var(--font-sans);
+  font-size: clamp(0.52rem, 1.1vw, 0.64rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.floral-date {
+  color: #fff6e8;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4.2vw, 2.45rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 6px 18px rgba(20, 3, 8, 0.55);
+}
+
+.floral-date-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 64%;
+  margin-top: 0.25rem;
+  color: var(--gold-300);
+}
+
+.floral-date-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 207, 165, 0.7));
+}
+
+.floral-date-rule span:last-child {
+  transform: scaleX(-1);
+}
+
+.floral-date-rule svg {
+  width: 12px;
+  height: 12px;
+}
+
+.floral-spark {
+  position: absolute;
+  z-index: 3;
+  color: var(--gold-300);
+  font-size: 1.4rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: sparklePulse 3s ease-in-out infinite;
+}
+
+.floral-spark--one { left: 4%; top: 22%; }
+.floral-spark--two { right: 2%; top: 48%; font-size: 1.1rem; animation-delay: 1s; }
+.floral-spark--three { left: 16%; bottom: 12%; font-size: 1.2rem; animation-delay: 1.8s; }
+
+.finale-title {
+  margin-top: -0.4rem;
+  color: #fff7ea;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.6vw, 3.9rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+  text-shadow: 0 10px 24px rgba(15, 2, 6, 0.4);
+}
+
+.finale-sample {
+  margin-top: 1rem;
+}
+
+.finale-message {
+  max-width: 620px;
+  margin-top: 1.5rem;
+  color: rgba(255, 245, 232, 0.86);
+  font-size: clamp(1.04rem, 1.8vw, 1.18rem);
+  line-height: 1.85;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.finale-promise {
+  margin-top: 1.35rem;
+  color: var(--gold-300);
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.finale-promise span {
+  opacity: 0.45;
+}
+
+.finale-line {
+  max-width: 580px;
+  margin-top: 1.5rem;
+  color: #f6dcd1;
+  font-family: var(--font-hand);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+.finale-signature {
+  margin-top: 0.75rem;
+  color: var(--gold-300);
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 4.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.finale-seal-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  color: rgba(246, 224, 200, 0.72);
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+.finale-replay {
+  margin-top: 1.6rem;
+}
+
+.finale-replay svg {
+  width: 15px;
+  height: 15px;
+}
+
+.finale-bouquet,
+.finale-teddy {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 20px 26px rgba(10, 2, 5, 0.55));
+}
+
+.finale-bouquet {
+  left: -42px;
+  bottom: 22px;
+  width: clamp(220px, 23vw, 330px);
+  transform: rotate(-8deg);
+}
+
+.finale-teddy {
+  right: -26px;
+  bottom: 20px;
+  width: clamp(180px, 18vw, 250px);
+  transform: rotate(5deg);
+}
+
+.finale-bottom-fade {
+  display: none;
+}
+
+.finale-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.finale-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #f9e7c8;
+  box-shadow: 0 0 6px rgba(249, 231, 200, 0.6);
+  animation: starTwinkle 4s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.finale-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.finale-petal {
+  position: absolute;
+  top: -6%;
+  width: 14px;
+  height: 20px;
+  border-radius: 70% 20% 70% 20%;
+  background: linear-gradient(135deg, #f3c9c2, #c46a77);
+  opacity: 0;
+  animation: petalFall 18s linear infinite;
+}
+
+.finale-petal:nth-child(2n) {
+  width: 11px;
+  height: 16px;
+  background: linear-gradient(135deg, #f7e3d2, #de9b92);
+}
+
+.finale-petal:nth-child(3n) {
+  width: 16px;
+  height: 22px;
+  background: linear-gradient(135deg, #e7a5ad, #a43a51);
+}
+
+.finale-petal--1 { left: 5%; animation-delay: -2s; animation-duration: 18s; }
+.finale-petal--2 { left: 14%; animation-delay: -8s; animation-duration: 21s; }
+.finale-petal--3 { left: 24%; animation-delay: -14s; animation-duration: 17s; }
+.finale-petal--4 { left: 35%; animation-delay: -5s; animation-duration: 23s; }
+.finale-petal--5 { left: 47%; animation-delay: -11s; animation-duration: 19s; }
+.finale-petal--6 { left: 58%; animation-delay: -3s; animation-duration: 22s; }
+.finale-petal--7 { left: 68%; animation-delay: -16s; animation-duration: 16s; }
+.finale-petal--8 { left: 77%; animation-delay: -7s; animation-duration: 20s; }
+.finale-petal--9 { left: 86%; animation-delay: -12s; animation-duration: 18s; }
+.finale-petal--10 { left: 93%; animation-delay: -4s; animation-duration: 24s; }
+.finale-petal--11 { left: 30%; animation-delay: -18s; animation-duration: 25s; }
+.finale-petal--12 { left: 64%; animation-delay: -9s; animation-duration: 15s; }
+
+@keyframes petalFall {
+  0% { top: -6%; opacity: 0; transform: translateX(0) rotate(0deg); }
+  8% { opacity: 0.72; }
+  50% { transform: translateX(36px) rotate(170deg); }
+  100% { top: 104%; opacity: 0; transform: translateX(-18px) rotate(360deg); }
+}
+
+@media (max-width: 1219px) {
+  .finale-bouquet,
+  .finale-teddy {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .finale-section {
+    padding-top: 3.8rem;
+  }
+
+  .finale-inner {
+    width: min(100% - 2rem, 780px);
+    padding-bottom: 4.2rem;
+  }
+
+  .floral-heart {
+    width: min(100%, 410px);
+  }
+
+  .floral-date-caption {
+    letter-spacing: 0.2em;
+  }
+
+  .finale-title {
+    margin-top: -0.2rem;
+  }
+
+  .finale-message {
+    margin-top: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+
+  .finale-promise {
+    font-size: 0.96rem;
+  }
+
+  .finale-line {
+    margin-top: 1.25rem;
+    font-size: 1.42rem;
+  }
+
+  .finale-seal-row {
+    gap: 0.6rem;
+    font-size: 1.08rem;
+  }
+
+  .finale-seal-row .wax-seal {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: relative;
+  z-index: 5;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(232, 207, 165, 0.16);
+  background: #26060f;
+  color: var(--cream-200);
+}
+
+.site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.6rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-brand .wax-seal {
+  width: 44px;
+  height: 44px;
+}
+
+.footer-title {
+  display: block;
+  color: #f8e6cf;
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.footer-date {
+  display: block;
+  margin-top: 2px;
+  color: rgba(232, 207, 165, 0.66);
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.footer-note {
+  flex: 1 1 240px;
+  color: rgba(250, 236, 218, 0.72);
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.footer-editor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.78rem;
+  border: 1px solid rgba(232, 207, 165, 0.28);
+  border-radius: 999px;
+  color: rgba(248, 230, 207, 0.74);
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-editor-link svg {
+  width: 12px;
+  height: 12px;
+}
+
+.footer-editor-link:hover {
+  border-color: var(--gold-300);
+  background: var(--gold-300);
+  color: var(--wine-900);
+}
+
+@media (max-width: 760px) {
+  .site-footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .footer-note {
+    flex: none;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .floral-heart-beat,
+  .fh-sparkles,
+  .floral-spark,
+  .finale-star,
+  .finale-petal,
+  .vinyl,
+  .track-eq span,
+  .cover-dot,
+  .countdown-pin svg {
+    animation: none !important;
+  }
+
+  .finale-petal {
+    display: none;
+  }
+
+  .vinyl {
+    transform: none !important;
+  }
+}
