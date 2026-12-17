@@ -200,7 +200,14 @@ test("the storybook shares the one soundtrack at book level and never restarts i
 
   const provider = stripComments(read("components/ScrapbookMusicProvider.tsx"));
   assert.match(provider, /const beginStorybook = useCallback\(\(\) => \{[\s\S]{0,220}setBookOpened\(true\)/);
+  assert.match(
+    provider,
+    /setUserPaused\(false\);\s*attemptPlay\(\);/,
+    "opening the book must call playVideo inside the click event for Safari",
+  );
   assert.match(provider, /const wantsPlay = interacted && !userPaused && \(!storybookVisible \|\| bookOpened\)/);
+  const shell = read("components/JournalShell.tsx");
+  assert.match(shell, /loadYouTubeApi\(\)/, "the YouTube API should preload before the gate is unlocked");
 
   const layout = read("app/layout.tsx");
   assert.match(layout, /import "\.\/styles\/music\.css"/);

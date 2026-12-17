@@ -385,7 +385,9 @@ export default function ScrapbookMusicProvider({
     setInteracted(true);
     setBookOpened(true);
     setUserPaused(false);
-  }, []);
+    // Start inside the click event so Safari and mobile browsers allow sound.
+    attemptPlay();
+  }, [attemptPlay]);
 
   const pauseForCover = useCallback(() => {
     clearBlockedTimer();

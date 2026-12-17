@@ -4,6 +4,7 @@ import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { contentHasPlaceholders } from "@/lib/schema";
 import { getStorybook } from "@/lib/storybook";
+import { loadYouTubeApi } from "@/lib/youtube";
 import { isUnlockTime, UNLOCK_COOKIE, UNLOCK_STORAGE_KEY } from "@/lib/unlock";
 import type { ContentResponse } from "@/lib/types";
 import AlbumSection from "./AlbumSection";
@@ -42,6 +43,13 @@ export default function JournalShell({
   const shellRef = useRef<HTMLDivElement>(null);
   const gateTimerRef = useRef<number | null>(null);
   useBodyScrollLock(storybookVisible || !unlocked || gateLeaving);
+
+  // Load the music API early so the song is ready as soon as Joy opens the book.
+  useEffect(() => {
+    loadYouTubeApi().catch(() => {
+      // The provider retries and shows the normal error state if this fails.
+    });
+  }, []);
 
   useEffect(() => {
     return () => {
