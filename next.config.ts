@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGitHubPages ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "/ani-1-year-joy") : "";
+// The custom domain serves the site from the root. Set NEXT_PUBLIC_BASE_PATH if it is ever hosted under a subpath.
+const basePath = isGitHubPages ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") : "";
 
 if (process.env.NODE_ENV === "development" && !isGitHubPages) {
   import("@opennextjs/cloudflare").then((module) =>

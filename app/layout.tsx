@@ -34,7 +34,7 @@ const dancing = Dancing_Script({
 });
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tysontranthai.github.io/ani-1-year-joy"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tysonlovejoy.space"
 ).replace(/\/+$/, "");
 const TITLE = "For Joy · Our First Anniversary · 18.12.2026";
 const DESCRIPTION =

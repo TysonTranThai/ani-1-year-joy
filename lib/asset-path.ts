@@ -1,6 +1,6 @@
 /**
- * GitHub Pages serves project sites under a subpath, such as /ani-1-year-joy.
- * Public asset URLs must include that base path when the site is exported.
+ * GitHub Pages can serve a project site under a subpath, such as /ani-1-year-joy.
+ * The custom domain serves from the root. Set NEXT_PUBLIC_BASE_PATH when a subpath is used.
  */
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
 
