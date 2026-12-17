@@ -110,6 +110,18 @@ test("all guest copy avoids artificial or generic romantic phrases", () => {
     "first of a lot more days",
     "awkward at the start",
     "we got there eventually",
+    "i'm not great at saying this kind of thing out loud",
+    "glad i didn't chicken out",
+    "took me long enough to walk over",
+    "i really went straight to the point",
+    "i'd do it all again",
+    "don't tell my parents",
+    "we clean up okay",
+    "we take photos very seriously",
+    "my camera roll is mostly your face",
+    "okay, my turn",
+    "our little bears and that print",
+    "best lunch break i've ever had",
   ];
   for (const phrase of banned) {
     assert.equal(copy.includes(phrase), false, `guest copy should not use "${phrase}"`);

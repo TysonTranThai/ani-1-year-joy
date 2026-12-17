@@ -159,6 +159,50 @@ test("first date, first hug and kiss, and sleepover pages state only the facts a
   }
 });
 
+test("storybook pages keep memories only, without invented commentary", () => {
+  const book = getStorybook();
+  const raw = fs.readFileSync(path.join(process.cwd(), "content", "storybook.json"), "utf8").toLowerCase();
+  const invented = [
+    "i'm not great at saying this kind of thing out loud",
+    "glad i didn't chicken out",
+    "took me long enough to walk over",
+    "i really went straight to the point",
+    "i'd do it all again",
+    "don't tell my parents",
+    "we clean up okay",
+    "we take photos very seriously",
+    "my camera roll is mostly your face",
+    "okay, my turn",
+    "our little bears and that print",
+    "best lunch break i've ever had",
+  ];
+  for (const phrase of invented) {
+    assert.equal(raw.includes(phrase), false, `storybook should not contain invented commentary: "${phrase}"`);
+  }
+
+  const notes = book.pages.filter((page) => !page.isFinale && page.note).map((page) => `${page.id}:${page.note}`);
+  assert.deepEqual(notes, ["title:For Joy."], "only the title keeps a dedication note");
+
+  const pictureOnly = [
+    "dressed-up",
+    "car-hands",
+    "playful-us",
+    "closeups",
+    "little-hellos",
+    "little-things",
+    "photo-booth-days",
+    "cafe-days",
+    "photo-booth-hugs",
+  ];
+  for (const id of pictureOnly) {
+    const page = book.pages.find((item) => item.id === id);
+    assert.ok(page, `missing page ${id}`);
+    assert.equal(page.photos.length > 0, true, `${id}: keeps its photos`);
+    assert.equal(page.text.length, 0, `${id}: should not add story text`);
+    assert.equal(Boolean(page.note), false, `${id}: should not add a commentary note`);
+  }
+});
+
 test("finale has the anniversary title, date and heartfelt message", () => {
   const book = getStorybook();
   assert.equal(book.finale.title, "One year with you");
