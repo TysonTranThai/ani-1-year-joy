@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" role="img" aria-label="Placeholder for a real screenshot of our first Instagram conversation">
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7f4"/>
+      <stop offset="0.6" stop-color="#ffe5ec"/>
+      <stop offset="1" stop-color="#f9c9d9"/>
+    </linearGradient>
+    <pattern id="gingham" width="64" height="64" patternUnits="userSpaceOnUse">
+      <rect width="64" height="64" fill="#fff4f0"/>
+      <rect width="32" height="64" fill="#d77f9b" opacity="0.34"/>
+      <rect width="64" height="32" fill="#d77f9b" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.6" fill="#c25a7b" opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1600" fill="url(#screen)"/>
+  <rect width="900" height="1600" fill="url(#dots)"/>
+  <rect width="900" height="84" y="0" fill="url(#gingham)"/>
+  <rect width="900" height="84" y="1516" fill="url(#gingham)"/>
+  <rect x="70" y="190" width="760" height="1220" rx="64" fill="#fffaf7" stroke="#e5a5ba" stroke-width="5" stroke-dasharray="14 14" opacity="0.95"/>
+  <rect x="345" y="238" width="210" height="26" rx="13" fill="#f3c2d2"/>
+  <circle cx="450" cy="420" r="134" fill="#ffdfe9"/>
+  <g transform="translate(316 286) scale(1.05)">
+    <ellipse cx="128" cy="232" rx="80" ry="16" fill="#9a3457" opacity="0.13"/>
+    <path d="M62 204 C32 198 14 206 8 218 C26 224 46 222 62 216Z" fill="#e9a88f" stroke="#914c55" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M194 204 C224 198 242 206 248 218 C230 224 210 222 194 216Z" fill="#e9a88f" stroke="#914c55" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M128 86 C180 86 214 128 220 180 C225 226 186 252 128 252 C70 252 31 226 36 180 C42 128 76 86 128 86Z" fill="#f7d3c2" stroke="#914c55" stroke-width="5"/>
+    <ellipse cx="128" cy="190" rx="52" ry="48" fill="#fff4ec"/>
+    <ellipse cx="128" cy="104" rx="76" ry="68" fill="#f9dccd" stroke="#914c55" stroke-width="5"/>
+    <path d="M54 82 C36 74 26 84 30 100 C34 112 50 116 60 108Z" fill="#eeb39a" stroke="#914c55" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M202 82 C220 74 230 84 226 100 C222 112 206 116 196 108Z" fill="#eeb39a" stroke="#914c55" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="98" cy="98" rx="10" ry="12" fill="#3e1923"/>
+    <ellipse cx="158" cy="98" rx="10" ry="12" fill="#3e1923"/>
+    <circle cx="102" cy="94" r="3.6" fill="#fff"/>
+    <circle cx="162" cy="94" r="3.6" fill="#fff"/>
+    <ellipse cx="76" cy="120" rx="15" ry="8" fill="#ef87a1" opacity="0.5"/>
+    <ellipse cx="180" cy="120" rx="15" ry="8" fill="#ef87a1" opacity="0.5"/>
+    <ellipse cx="128" cy="126" rx="36" ry="25" fill="#fff4ec"/>
+    <path d="M117 118 C123 113 133 113 139 118 C141 124 137 130 128 130 C119 130 115 124 117 118Z" fill="#6f2a3c"/>
+    <path d="M128 130 V137 M128 137 C120 146 108 144 103 138 M128 137 C136 146 148 144 153 138" fill="none" stroke="#7c3c49" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M44 148 C16 170 10 208 32 224 C52 228 62 204 60 174Z" fill="#f7d3c2" stroke="#914c55" stroke-width="5"/>
+    <path d="M212 148 C240 170 246 208 224 224 C204 228 194 204 196 174Z" fill="#f7d3c2" stroke="#914c55" stroke-width="5"/>
+  </g>
+  <g transform="rotate(-2 450 760)">
+    <rect x="160" y="716" width="580" height="96" rx="48" fill="#fffaf7" stroke="#e7a9bd" stroke-width="3"/>
+    <text x="450" y="776" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="38" fill="#7a1f40">Real screenshot goes here</text>
+  </g>
+  <rect x="265" y="868" width="370" height="70" rx="35" fill="#fffaf7" stroke="#e7a9bd" stroke-width="2.5"/>
+  <text x="450" y="914" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" letter-spacing="4" fill="#a4506d">INSTAGRAM · DEC 13</text>
+  <g fill="#c94f78" opacity="0.75">
+    <path d="M180 1230 C164 1218 152 1208 152 1194 A19 19 0 0 1 186 1180 A19 19 0 0 1 220 1194 C220 1208 208 1218 192 1230Z" transform="translate(-6 22)"/>
+    <path d="M720 300 C708 292 700 284 700 274 A14 14 0 0 1 724 264 A14 14 0 0 1 748 274 C748 284 740 292 728 300Z" transform="rotate(16 720 300)"/>
+  </g>
+  <g fill="#d5a24f">
+    <path d="M170 360 L177 380 L197 387 L177 394 L170 414 L163 394 L143 387 L163 380Z"/>
+    <path d="M716 1160 L723 1180 L743 1187 L723 1194 L716 1214 L709 1194 L689 1187 L709 1180Z" opacity="0.85"/>
+  </g>
+</svg>

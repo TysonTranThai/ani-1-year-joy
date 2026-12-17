@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Placeholder for a real photo of us">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7ee"/>
+      <stop offset="0.55" stop-color="#fbd0dd"/>
+      <stop offset="1" stop-color="#f6b9cc"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe0d0"/>
+      <stop offset="1" stop-color="#eeb39a"/>
+    </linearGradient>
+    <pattern id="gingham" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#fff4f0"/>
+      <rect width="28" height="56" fill="#d77f9b" opacity="0.34"/>
+      <rect width="56" height="28" fill="#d77f9b" opacity="0.34"/>
+    </pattern>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.4" fill="#c25a7b" opacity="0.2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#dots)"/>
+  <rect width="1200" height="56" y="0" fill="url(#gingham)"/>
+  <rect width="1200" height="56" y="844" fill="url(#gingham)"/>
+  <circle cx="600" cy="452" r="290" fill="#fff8f5" opacity="0.65"/>
+  <g transform="translate(390 210)">
+    <ellipse cx="210" cy="470" rx="142" ry="28" fill="#9a3457" opacity="0.13"/>
+    <path d="M96 400 C48 392 18 402 8 422 C34 430 68 428 94 420Z" fill="#e9a88f" stroke="#914c55" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M324 400 C372 392 402 402 412 422 C386 430 352 428 326 420Z" fill="#e9a88f" stroke="#914c55" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M210 170 C300 170 356 236 366 318 C374 392 310 438 210 438 C110 438 46 392 54 318 C64 236 120 170 210 170Z" fill="url(#fur)" stroke="#914c55" stroke-width="7"/>
+    <ellipse cx="210" cy="338" rx="86" ry="84" fill="#fff4ec"/>
+    <ellipse cx="210" cy="186" rx="126" ry="112" fill="url(#fur)" stroke="#914c55" stroke-width="7"/>
+    <path d="M88 146 C58 132 42 150 48 176 C54 198 80 204 98 190Z" fill="#eeb39a" stroke="#914c55" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M332 146 C362 132 378 150 372 176 C366 198 340 204 322 190Z" fill="#eeb39a" stroke="#914c55" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="160" cy="176" rx="17" ry="20" fill="#3e1923"/>
+    <ellipse cx="260" cy="176" rx="17" ry="20" fill="#3e1923"/>
+    <circle cx="166" cy="169" r="6" fill="#fff"/>
+    <circle cx="266" cy="169" r="6" fill="#fff"/>
+    <ellipse cx="124" cy="212" rx="24" ry="13" fill="#ef87a1" opacity="0.48"/>
+    <ellipse cx="296" cy="212" rx="24" ry="13" fill="#ef87a1" opacity="0.48"/>
+    <ellipse cx="210" cy="220" rx="58" ry="40" fill="#fff4ec"/>
+    <path d="M192 204 C202 196 218 196 228 204 C232 214 224 224 210 224 C196 224 188 214 192 204Z" fill="#6f2a3c"/>
+    <path d="M210 224 V236 M210 236 C198 250 178 248 170 236 M210 236 C222 250 242 248 250 236" fill="none" stroke="#7c3c49" stroke-width="5" stroke-linecap="round"/>
+    <g fill="none" stroke="#a76270" stroke-width="4" stroke-linecap="round" opacity="0.8">
+      <path d="M156 224 L112 212 M154 234 L108 236 M158 244 L118 258"/>
+      <path d="M264 224 L308 212 M266 234 L312 236 M262 244 L302 258"/>
+    </g>
+    <path d="M74 254 C28 290 20 352 56 380 C88 386 104 344 100 292Z" fill="url(#fur)" stroke="#914c55" stroke-width="7"/>
+    <path d="M346 254 C392 290 400 352 364 380 C332 386 316 344 320 292Z" fill="url(#fur)" stroke="#914c55" stroke-width="7"/>
+  </g>
+  <g transform="rotate(-4 600 466)">
+    <rect x="392" y="426" width="416" height="92" rx="46" fill="#fffaf7" stroke="#e7a9bd" stroke-width="3"/>
+    <text x="600" y="485" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="38" fill="#7a1f40">Our photo goes here</text>
+  </g>
+  <g fill="#c94f78">
+    <path d="M230 170 C212 157 198 146 198 130 A22 22 0 0 1 236 114 A22 22 0 0 1 274 130 C274 146 260 157 242 170Z" opacity="0.8" transform="translate(-28 20)"/>
+    <path d="M968 700 C952 688 940 678 940 664 A19 19 0 0 1 974 650 A19 19 0 0 1 1008 664 C1008 678 996 688 980 700Z" opacity="0.65" transform="rotate(14 968 700)"/>
+  </g>
+  <g fill="#d5a24f">
+    <path d="M940 176 L948 198 L970 206 L948 214 L940 236 L932 214 L910 206 L932 198Z" opacity="0.85"/>
+    <path d="M272 690 L278 706 L294 712 L278 718 L272 734 L266 718 L250 712 L266 706Z" opacity="0.8"/>
+  </g>
+</svg>
