@@ -82,9 +82,10 @@ untouched. Web copies are H.264 MP4 (540 × 960, AAC audio, fast-start) in `publ
 posters in `public/videos/posters/`. They appear only in the storybook's video collection at the end,
 all together in one responsive gallery. Each film has its own player with controls, starts muted,
 never autoplays, and its sound is forced off. The storybook and scrapbook share one persistent
-Cigarettes After Sex — “Sweet” player from the official YouTube video (`pZ31pyTZdh0`), starting at
-0:40 (the first chorus). It starts when Joy opens the book, keeps playing through every page turn,
-the films, and the scrapbook, and never restarts on page changes. No song files are stored on this site.
+romantic playlist player from official YouTube videos. Cinnamon Girl, Romantic Story, Love, Fade
+Into You, Until I Found You, and Birds of a Feather each start at their best part, then move on to the
+next song. It starts when Joy opens the book, keeps playing through every page turn, the films, and
+the scrapbook, and never restarts on page changes. No song files are stored on this site.
 
 | Source file | What it shows | Web copy | Poster |
 | --- | --- | --- | --- |

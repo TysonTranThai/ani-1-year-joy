@@ -277,6 +277,10 @@
   transform: translateY(-6px) scale(1.012);
 }
 
+.story-book-closed:disabled {
+  cursor: default;
+}
+
 .story-book-closed:focus-visible .story-cover-front {
   box-shadow:
     0 0 0 3px #fff6ef,

@@ -7,8 +7,8 @@ import { MusicNoteIcon, PauseIcon, PlayIcon, SpeakerIcon } from "../icons";
 /** Compact book-level soundtrack controls: play/pause, mute and volume. */
 export default function StorybookMusic({ className = "" }: { className?: string }) {
   const {
-    config,
     labels,
+    activeTrack,
     playing,
     isMuted,
     volume,
@@ -21,7 +21,7 @@ export default function StorybookMusic({ className = "" }: { className?: string 
   } = useScrapbookMusic();
 
   const isBlocked = blocked && !playing && !unavailable;
-  let title = config.trackTitle;
+  let title = activeTrack.title;
   if (unavailable) title = labels.unavailable;
   else if (isBlocked) title = labels.blocked;
   else if (!playerReady) title = labels.loading;
@@ -30,7 +30,7 @@ export default function StorybookMusic({ className = "" }: { className?: string 
     <div
       className={`storybook-music ${isBlocked ? "is-blocked" : ""} ${className}`.trim()}
       role="group"
-      aria-label={`${labels.videoTitle}, storybook soundtrack`}
+      aria-label={`${activeTrack.title} by ${activeTrack.artist}, storybook soundtrack`}
       data-testid="storybook-music"
       data-playing={playing ? "true" : "false"}
       data-blocked={isBlocked ? "true" : "false"}
@@ -43,7 +43,7 @@ export default function StorybookMusic({ className = "" }: { className?: string 
         <span className="storybook-music-title" aria-live="polite" title={title}>
           {title}
         </span>
-        <span className="storybook-music-artist">{config.trackArtist}</span>
+        <span className="storybook-music-artist">{activeTrack.artist}</span>
       </span>
       <button
         type="button"
@@ -60,6 +60,7 @@ export default function StorybookMusic({ className = "" }: { className?: string 
         type="button"
         className="story-music-btn"
         onClick={toggleMute}
+        disabled={unavailable}
         aria-label={isMuted ? labels.unmute : labels.mute}
         aria-pressed={isMuted}
         data-testid="storybook-music-mute"

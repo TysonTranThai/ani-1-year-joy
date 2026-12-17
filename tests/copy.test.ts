@@ -139,6 +139,7 @@ test("all guest copy avoids artificial or generic romantic phrases", () => {
     "our secret sleepover",
     "favorite memory with you",
     "that secret sleepover",
+    "cigarettes after sex",
   ];
   for (const phrase of banned) {
     assert.equal(copy.includes(phrase), false, `guest copy should not use "${phrase}"`);

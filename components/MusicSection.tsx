@@ -8,6 +8,7 @@ import { PressedSprig, SectionHeading } from "./Decor";
 import {
   CloseIcon,
   HeartIcon,
+  NextIcon,
   PauseIcon,
   PlayIcon,
   SparkleIcon,
@@ -41,6 +42,9 @@ export default function MusicSection({
   const {
     config,
     labels,
+    tracks: configTracks,
+    trackIndex,
+    activeTrack,
     setHost,
     playerReady,
     sourceState,
@@ -58,18 +62,32 @@ export default function MusicSection({
     toggleMute,
     handleVolume,
     seekTo,
+    selectTrack,
+    nextTrack,
   } = useScrapbookMusic();
 
-  const songs = music.songs;
-  const featuredIndex = Math.max(
-    0,
-    songs.findIndex(
-      (song) => song.title.trim().toLowerCase() === config.trackTitle.trim().toLowerCase(),
-    ),
-  );
-  const active = songs[featuredIndex] ?? songs[0];
+  // The playable playlist comes from the soundtrack config. Notes and artwork
+  // still come from the editable music section when a song matches.
+  const playlist = configTracks.map((track) => {
+    const titleKey = track.title.trim().toLowerCase();
+    const fullKey = `${track.title} ${track.artist}`.trim().toLowerCase();
+    const contentSong =
+      music.songs.find(
+        (song) => `${song.title} ${song.artist}`.trim().toLowerCase() === fullKey,
+      ) ?? music.songs.find((song) => song.title.trim().toLowerCase() === titleKey);
+    return {
+      ...track,
+      note: contentSong?.note?.trim() || track.note,
+      artwork: contentSong?.artwork || "",
+    };
+  });
+  const active = playlist[trackIndex] ?? playlist[0] ?? {
+    ...activeTrack,
+    artwork: "",
+  };
+  const isCurrentTrack = (index: number) => index === trackIndex;
 
-  const safeDuration = timing.duration > 0 ? timing.duration : config.durationSeconds;
+  const safeDuration = timing.duration > 0 ? timing.duration : active.durationSeconds;
   const clampedTime = Math.min(Math.max(0, timing.current), safeDuration);
   const progressPercent =
     safeDuration > 0 ? Math.min(100, (clampedTime / safeDuration) * 100) : 0;
@@ -144,60 +162,58 @@ export default function MusicSection({
             <div className="tracklist-panel">
               <div className="tracklist-head">
                 <span>The playlist</span>
-                <span>{String(songs.length).padStart(2, "0")} tracks</span>
+                <span>{String(playlist.length).padStart(2, "0")} tracks</span>
               </div>
 
               <ol className="tracklist">
-                {songs.map((song, index) => {
-                  const isFeatured = index === featuredIndex;
-                  const row = (
-                    <>
-                      <span className="track-number" aria-hidden="true">
-                        {isFeatured && playing ? (
-                          <span className="track-eq">
-                            <span />
-                            <span />
-                            <span />
-                          </span>
-                        ) : (
-                          String(index + 1).padStart(2, "0")
-                        )}
-                      </span>
-                      <span className="track-main">
-                        <span className="track-title-row">
-                          <span className="track-title">{song.title}</span>
-                          {isFeatured ? (
-                            <span className="track-badge">{labels.featuredBadge}</span>
-                          ) : null}
-                        </span>
-                        <span className="track-artist">{song.artist}</span>
-                        <span className="track-note">{song.note}</span>
-                      </span>
-                      {isFeatured ? (
-                        <span className="track-play is-active" aria-hidden="true">
-                          {playing ? <PauseIcon /> : <PlayIcon />}
-                        </span>
-                      ) : null}
-                    </>
-                  );
-
+                {playlist.map((track, index) => {
+                  const isCurrent = isCurrentTrack(index);
+                  const rowLabel = isCurrent
+                    ? `${playLabel}: ${track.title} by ${track.artist}`
+                    : `${labels.play} from ${formatClock(track.startSeconds)}: ${track.title} by ${track.artist}`;
                   return (
-                    <li key={song.id}>
-                      {isFeatured ? (
-                        <button
-                          type="button"
-                          className="track-row is-active"
-                          onClick={togglePlay}
-                          disabled={unavailable}
-                          aria-label={`${playLabel}: ${song.title} by ${song.artist}`}
-                          aria-pressed={playing}
-                          data-testid="music-featured-row"
+                    <li key={track.id}>
+                      <button
+                        type="button"
+                        className={`track-row ${isCurrent ? "is-active" : ""}`}
+                        onClick={() => {
+                          if (isCurrent) togglePlay();
+                          else selectTrack(index);
+                        }}
+                        disabled={unavailable}
+                        aria-label={rowLabel}
+                        aria-pressed={isCurrent ? playing : undefined}
+                        data-testid={isCurrent ? "music-featured-row" : "music-track-row"}
+                        data-track-id={track.id}
+                      >
+                        <span className="track-number" aria-hidden="true">
+                          {isCurrent && playing ? (
+                            <span className="track-eq">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                          ) : (
+                            String(index + 1).padStart(2, "0")
+                          )}
+                        </span>
+                        <span className="track-main">
+                          <span className="track-title-row">
+                            <span className="track-title">{track.title}</span>
+                            {isCurrent ? (
+                              <span className="track-badge">{labels.featuredBadge}</span>
+                            ) : null}
+                          </span>
+                          <span className="track-artist">{track.artist}</span>
+                          <span className="track-note">{track.note}</span>
+                        </span>
+                        <span
+                          className={`track-play ${isCurrent ? "is-active" : ""}`}
+                          aria-hidden="true"
                         >
-                          {row}
-                        </button>
-                      ) : (
-                        <div className="track-row">{row}</div>
-                      )}
+                          {isCurrent && playing ? <PauseIcon /> : <PlayIcon />}
+                        </span>
+                      </button>
                     </li>
                   );
                 })}
@@ -205,7 +221,7 @@ export default function MusicSection({
 
               <div className="tracklist-foot">
                 <HeartIcon />
-                <span>Put Sweet on and leave it. That's what I do.</span>
+                <span>Pick a song. Each one starts at the best part.</span>
                 <HeartIcon />
               </div>
             </div>
@@ -220,7 +236,7 @@ export default function MusicSection({
                       <img className="vinyl-art" src={active.artwork} alt="" draggable={false} />
                     ) : (
                       <span className="vinyl-label">
-                        <span className="vinyl-label-top">{config.trackTitle}</span>
+                        <span className="vinyl-label-top">{active.title}</span>
                         <HeartIcon />
                         <span className="vinyl-label-bottom">for {partnerName}</span>
                       </span>
@@ -260,7 +276,7 @@ export default function MusicSection({
 
                 <p className="player-start-note">
                   <SparkleIcon />
-                  <span>{config.startHint}</span>
+                  <span>{active.startHint}</span>
                 </p>
 
                 <div className="player-progress">
@@ -308,6 +324,16 @@ export default function MusicSection({
                   >
                     {playing ? <PauseIcon /> : <PlayIcon />}
                   </button>
+                  <button
+                    type="button"
+                    className="player-skip"
+                    onClick={nextTrack}
+                    disabled={unavailable}
+                    aria-label={labels.next}
+                    data-testid="music-next"
+                  >
+                    <NextIcon />
+                  </button>
                   <label className="player-volume">
                     <span className="sr-only">{labels.volume}</span>
                     <SpeakerIcon />
@@ -346,7 +372,9 @@ export default function MusicSection({
         data-playing={playing ? "true" : "false"}
         data-blocked={blocked ? "true" : "false"}
         data-video-open={videoOpen ? "true" : "false"}
-        data-start-seconds={config.startSeconds}
+        data-track-index={trackIndex}
+        data-track-title={active.title}
+        data-start-seconds={active.startSeconds}
       >
         <div
           className="music-dock-embed"
@@ -355,7 +383,7 @@ export default function MusicSection({
           inert={videoOpen ? undefined : true}
         >
           <div className="music-dock-embed-head">
-            <span>{labels.videoTitle}</span>
+            <span>{active.title} by {active.artist}</span>
             <button
               type="button"
               className="music-dock-embed-close"
@@ -417,6 +445,16 @@ export default function MusicSection({
               data-testid="scrapbook-music-play"
             >
               {playing ? <PauseIcon /> : <PlayIcon />}
+            </button>
+            <button
+              type="button"
+              className="music-dock-btn"
+              onClick={nextTrack}
+              disabled={unavailable}
+              aria-label={labels.next}
+              data-testid="scrapbook-music-next"
+            >
+              <NextIcon />
             </button>
           </div>
 

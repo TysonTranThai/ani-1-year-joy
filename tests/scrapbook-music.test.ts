@@ -10,12 +10,62 @@ const read = (relative: string) => fs.readFileSync(path.join(ROOT, relative), "u
 const stripComments = (source: string) =>
   source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
-test("the soundtrack is Cigarettes After Sex — Sweet", () => {
+const EXPECTED_TRACKS = [
+  { title: "Cinnamon Girl", artist: "Lana Del Rey", youtubeId: "DCYmJDO2_IE", startSeconds: 52, durationSeconds: 301 },
+  { title: "Romantic Story", artist: "Lemeria", youtubeId: "btujo1fG1wU", startSeconds: 15, durationSeconds: 130 },
+  { title: "Love", artist: "Lana Del Rey", youtubeId: "3-NTv0CdFCk", startSeconds: 59, durationSeconds: 295 },
+  { title: "Fade Into You", artist: "Mazzy Star", youtubeId: "avv2IIdDnnk", startSeconds: 15, durationSeconds: 296 },
+  { title: "Until I Found You", artist: "Stephen Sanchez", youtubeId: "GxldQ9eX2wo", startSeconds: 33, durationSeconds: 176 },
+  { title: "Birds of a Feather", artist: "Billie Eilish", youtubeId: "V9PVRfjEBTI", startSeconds: 41, durationSeconds: 231 },
+] as const;
+
+test("the soundtrack is a romantic playlist with Cinnamon Girl and Romantic Story, without Cigarettes After Sex", () => {
   const music = getScrapbookMusic();
-  assert.equal(music.trackTitle, "Sweet");
-  assert.equal(music.trackArtist, "Cigarettes After Sex");
-  assert.equal(music.youtubeId, "pZ31pyTZdh0");
-  assert.match(music.youtubeId, /^[\w-]{11}$/);
+  assert.ok(music.tracks.length >= 6);
+  assert.equal(music.tracks[0].title, "Cinnamon Girl");
+  assert.equal(music.tracks[1].title, "Romantic Story");
+
+  for (const expected of EXPECTED_TRACKS) {
+    const track = music.tracks.find((item) => item.title === expected.title);
+    assert.ok(track, `missing track ${expected.title}`);
+    assert.equal(track.artist, expected.artist);
+    assert.equal(track.youtubeId, expected.youtubeId);
+    assert.match(track.youtubeId, /^[\w-]{11}$/);
+    assert.equal(track.startSeconds, expected.startSeconds);
+    assert.equal(track.durationSeconds, expected.durationSeconds);
+    assert.ok(track.note.trim().length > 10, `missing note for ${track.title}`);
+    assert.ok(track.startHint.trim().length > 10, `missing start hint for ${track.title}`);
+  }
+
+  const seenIds = new Set<string>();
+  for (const track of music.tracks) {
+    assert.equal(seenIds.has(track.youtubeId), false, `duplicate video ${track.youtubeId}`);
+    seenIds.add(track.youtubeId);
+  }
+
+  assert.equal(/cigarettes after sex/i.test(JSON.stringify(music)), false);
+  assert.equal(music.tracks.some((track) => /^sweet$/i.test(track.title.trim())), false);
+
+  const content = read("content/default-content.json");
+  assert.equal(/cigarettes after sex/i.test(content), false);
+  const parsed = JSON.parse(content) as {
+    music: { songs: Array<{ title: string; artist: string; note: string }> };
+    reasons: { items: Array<{ note: string }> };
+  };
+  assert.deepEqual(
+    parsed.music.songs.map((song) => song.title),
+    music.tracks.map((track) => track.title),
+  );
+  assert.deepEqual(
+    parsed.music.songs.map((song) => song.artist),
+    music.tracks.map((track) => track.artist),
+  );
+  for (const item of parsed.reasons.items) {
+    assert.equal(/cigarettes after sex/i.test(item.note), false);
+  }
+
+  const admin = read("components/admin/SongsPanel.tsx");
+  assert.equal(/cigarettes after sex/i.test(admin), false);
 });
 
 test("the music UI has no Watch on YouTube links or external song links", () => {
@@ -51,19 +101,58 @@ test("the music UI has no Watch on YouTube links or external song links", () => 
   assert.equal(/listenUrl/.test(content), false);
 });
 
-test("playback starts at the first chorus (0:40) of Sweet and loops back to it", () => {
+test("every song starts at its best part and the playlist moves to the next good part", () => {
   const music = getScrapbookMusic();
-  assert.equal(music.startSeconds, 40);
-  assert.ok(music.startSeconds > 0 && music.startSeconds < music.durationSeconds * 0.5);
-  assert.ok(music.startSeconds < music.durationSeconds);
-  assert.match(music.startHint, /0:40/);
-  assert.match(music.startHint, /It's so sweet/);
-  assert.match(music.startHint, /knowing that you love me/i);
 
-  const provider = read("components/ScrapbookMusicProvider.tsx");
-  assert.match(provider, /target\.seekTo\(config\.startSeconds, true\)/);
+  for (const track of music.tracks) {
+    assert.ok(Number.isInteger(track.startSeconds), `${track.title} start is not a whole second`);
+    assert.ok(track.startSeconds > 0, `${track.title} should skip the intro`);
+    assert.ok(track.startSeconds < track.durationSeconds * 0.5, `${track.title} should start at the good part`);
+    assert.ok(track.startSeconds < track.durationSeconds);
+    const clock = `${Math.floor(track.startSeconds / 60)}:${String(track.startSeconds % 60).padStart(2, "0")}`;
+    assert.ok(track.startHint.includes(clock), `${track.title} hint should show ${clock}`);
+  }
+
+  const provider = stripComments(read("components/ScrapbookMusicProvider.tsx"));
+  assert.match(
+    provider,
+    /start:\s*firstTrack\.startSeconds/,
+    "the first song should load at its best part without playing on the cover",
+  );
+  assert.match(
+    provider,
+    /if \(index !== 0\) \{\s*target\.cueVideoById\(track\.youtubeId, track\.startSeconds\);\s*\}/,
+    "the ready player must not reload the first song before the opening tap",
+  );
+  assert.equal(/target\.seekTo\(/.test(provider), false, "seeking on load must not start the music early");
+  assert.match(
+    provider,
+    /if \(!player \|\| !playerReady\) return;/,
+    "playVideo must only run on a ready player",
+  );
   assert.match(provider, /state === 0 && intentRef\.current\.wantsPlay/);
-  assert.match(provider, /seekTo\(config\.startSeconds, true\);\s*event\.target\.playVideo\(\)/);
+  assert.match(provider, /const nextIndex = \(trackIndexRef\.current \+ 1\) % tracks\.length/);
+  assert.match(provider, /setTrackIndex\(nextIndex\)/);
+  assert.match(
+    provider,
+    /event\.target\.loadVideoById\(next\.youtubeId, next\.startSeconds\);\s*event\.target\.playVideo\(\)/,
+    "the next song should start at its best part when the current song ends",
+  );
+  assert.match(
+    provider,
+    /player\.loadVideoById\(next\.youtubeId, next\.startSeconds\);\s*player\.playVideo\(\)/,
+    "choosing or skipping to a song should start at its best part",
+  );
+  assert.match(
+    provider,
+    /const nextTrack = useCallback\(\(\) => \{[\s\S]{0,220}switchToTrack\(\(trackIndexRef\.current \+ 1\) % tracks\.length\)/,
+  );
+  assert.match(provider, /const selectTrack = useCallback\(\s*\(index: number\) => \{\s*switchToTrack\(index\);/);
+
+  const musicSection = stripComments(read("components/MusicSection.tsx"));
+  assert.match(musicSection, /onClick=\{\(\) => \{\s*if \(isCurrent\) togglePlay\(\);\s*else selectTrack\(index\);/);
+  assert.match(musicSection, /onClick=\{nextTrack\}/);
+  assert.match(musicSection, /data-start-seconds=\{active\.startSeconds\}/);
 });
 
 test("music player labels and volume defaults are complete", () => {
@@ -71,10 +160,11 @@ test("music player labels and volume defaults are complete", () => {
   assert.ok(music.defaultVolume > 0 && music.defaultVolume <= 100);
   assert.ok(music.sourceNote.length > 10);
   const entries = Object.entries(music.labels);
-  assert.ok(entries.length >= 14);
+  assert.ok(entries.length >= 15);
   for (const [name, value] of entries) {
     assert.ok(typeof value === "string" && value.trim().length > 0, `missing label ${name}`);
   }
+  assert.ok(music.labels.next.trim().length > 0);
 });
 
 test("all uploaded videos are listed together, each with its own poster and existing file", () => {
@@ -131,6 +221,7 @@ test("one persistent YouTube player lives in the shared provider; MusicSection i
   assert.match(music, /data-testid="scrapbook-music-embed"/);
   assert.match(music, /scrapbook-music-play/);
   assert.match(music, /scrapbook-music-mute/);
+  assert.match(music, /scrapbook-music-next/);
   assert.match(music, /scrapbook-music-volume/);
   assert.match(music, /storybookOpen/);
   assert.equal(/loadYouTubeApi|new YT\.Player|<audio\b/.test(music), false, "MusicSection must not create its own player");
@@ -188,6 +279,8 @@ test("the storybook shares the one soundtrack at book level and never restarts i
 
   const musicPill = read("components/storybook/StorybookMusic.tsx");
   assert.match(musicPill, /useScrapbookMusic\(\)/);
+  assert.match(musicPill, /activeTrack\.title/);
+  assert.match(musicPill, /activeTrack\.artist/);
   assert.match(musicPill, /togglePlay/);
   assert.match(musicPill, /toggleMute/);
   assert.match(musicPill, /handleVolume/);
@@ -205,6 +298,13 @@ test("the storybook shares the one soundtrack at book level and never restarts i
     /setUserPaused\(false\);\s*attemptPlay\(\);/,
     "opening the book must call playVideo inside the click event for Safari",
   );
+  assert.match(storybook, /const musicLoading = !playerReady && !unavailable/);
+  assert.match(storybook, /if \(phase !== "closed" \|\| musicLoading\) return;/);
+  assert.match(storybook, /musicLoading=\{musicLoading\}/);
+  assert.match(storybook, /loadingLabel=\{labels\.loading\}/);
+  assert.match(bookStage, /const openDisabled = opening \|\| musicLoading;/);
+  assert.equal((bookStage.match(/disabled=\{openDisabled\}/g) ?? []).length, 2);
+  assert.match(bookStage, /musicLoading \? loadingLabel : opening \? "Opening\.\.\." : cover\.openLabel/);
   assert.match(provider, /const wantsPlay = interacted && !userPaused && \(!storybookVisible \|\| bookOpened\)/);
   const shell = read("components/JournalShell.tsx");
   assert.match(shell, /loadYouTubeApi\(\)/, "the YouTube API should preload before the gate is unlocked");

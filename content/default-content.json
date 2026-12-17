@@ -443,51 +443,59 @@
   },
   "music": {
     "eyebrow": "Our soundtrack",
-    "title": "My playlist for you",
-    "subtitle": "A few songs I hear and think of you.",
-    "placeholderNotice": "The player plays Sweet by Cigarettes After Sex.",
-    "listenNote": "Sweet plays in the background while you look around. Use the little player in the corner to pause, mute, or change the volume.",
+    "title": "Our romantic songs",
+    "subtitle": "Soft, dreamy love songs for you, Joy. Each one starts at the best part.",
+    "placeholderNotice": "Our romantic playlist plays Cinnamon Girl, Romantic Story, and more.",
+    "listenNote": "Our playlist plays softly while you look around. Pick any song to hear it from the best part. Use the little player to pause, skip, mute, or change the volume.",
     "nowPlayingLabel": "Now playing",
     "pausedLabel": "Paused",
     "placeholder": false,
     "songs": [
       {
         "id": "song-1",
-        "title": "Apocalypse",
-        "artist": "Cigarettes After Sex",
-        "note": "One of my favorites for late at night. Slow and moody.",
+        "title": "Cinnamon Girl",
+        "artist": "Lana Del Rey",
+        "note": "Dreamy and soft. The chorus feels like holding you close.",
         "artwork": "",
         "placeholder": false
       },
       {
         "id": "song-2",
-        "title": "Sunsetz",
-        "artist": "Cigarettes After Sex",
-        "note": "Warm and slow. Good for a quiet evening.",
+        "title": "Romantic Story",
+        "artist": "Lemeria",
+        "note": "A gentle love story with no words. It sounds like a quiet night with you.",
         "artwork": "",
         "placeholder": false
       },
       {
         "id": "song-3",
-        "title": "K.",
-        "artist": "Cigarettes After Sex",
-        "note": "Soft and quiet. I like this one a lot.",
+        "title": "Love",
+        "artist": "Lana Del Rey",
+        "note": "Warm and hopeful. It feels like being young and in love with you.",
         "artwork": "",
         "placeholder": false
       },
       {
         "id": "song-4",
-        "title": "Sweet",
-        "artist": "Cigarettes After Sex",
-        "note": "My favorite of theirs. The chorus is the best part.",
+        "title": "Fade Into You",
+        "artist": "Mazzy Star",
+        "note": "Slow and tender. I want to hold your hand through this one.",
         "artwork": "",
         "placeholder": false
       },
       {
         "id": "song-5",
-        "title": "Heavenly",
-        "artist": "Cigarettes After Sex",
-        "note": "Slow and dreamy. Another one I keep coming back to.",
+        "title": "Until I Found You",
+        "artist": "Stephen Sanchez",
+        "note": "A sweet old-school love song. It makes me think of how I found you.",
+        "artwork": "",
+        "placeholder": false
+      },
+      {
+        "id": "song-6",
+        "title": "Birds of a Feather",
+        "artist": "Billie Eilish",
+        "note": "Soft and bright. It reminds me that I want to stay by your side.",
         "artwork": "",
         "placeholder": false
       }
@@ -542,7 +550,7 @@
       {
         "id": "reason-7",
         "title": "You love pink",
-        "note": "Pink everything, soft cute things, and Cigarettes After Sex. It's very you, and I like it.",
+        "note": "Pink everything, soft cute things, and slow romantic songs. It's very you, and I like it.",
         "placeholder": false
       },
       {

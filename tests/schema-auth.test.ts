@@ -89,7 +89,7 @@ test("default Joy content is valid with real photos and real chat screenshots", 
   assert.equal(doc.fiveDays.placeholder, false);
   assert.equal(doc.firsts.items.length, 3);
   assert.equal(doc.chats.shots.length, 2);
-  assert.equal(doc.music.songs.length, 5);
+  assert.equal(doc.music.songs.length, 6);
   assert.equal(doc.reasons.items.length, 8);
   assert.equal(doc.letter.placeholder, false);
   assert.equal(doc.album.placeholder, false);
@@ -115,7 +115,29 @@ test("default Joy content is valid with real photos and real chat screenshots", 
     assert.equal(shot.src.startsWith("/images/joy/"), true);
   }
   for (const song of doc.music.songs) assert.equal(song.placeholder, false);
-  for (const song of doc.music.songs) assert.equal(song.artist, "Cigarettes After Sex");
+  assert.deepEqual(
+    doc.music.songs.map((song) => song.title),
+    [
+      "Cinnamon Girl",
+      "Romantic Story",
+      "Love",
+      "Fade Into You",
+      "Until I Found You",
+      "Birds of a Feather",
+    ],
+  );
+  const expectedArtists = [
+    "Lana Del Rey",
+    "Lemeria",
+    "Lana Del Rey",
+    "Mazzy Star",
+    "Stephen Sanchez",
+    "Billie Eilish",
+  ];
+  doc.music.songs.forEach((song, index) => {
+    assert.equal(song.artist, expectedArtists[index]);
+    assert.equal(/cigarettes after sex/i.test(`${song.title} ${song.artist} ${song.note}`), false);
+  });
 });
 
 test("placeholder flags cannot be cleared by a client while sample media remains", () => {

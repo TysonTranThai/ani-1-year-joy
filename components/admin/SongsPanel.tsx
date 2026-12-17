@@ -27,12 +27,13 @@ export function SongsPanel({ content, update }: EditorPanelProps) {
       <PanelIntro
         eyebrow="After hours"
         title="Songs that feel like Joy"
-        description="A pink and burgundy night-time turntable with Cigarettes After Sex and your own notes. Sweet plays softly in the background after Joy's first tap."
+        description="A pink and burgundy night-time turntable with slow romantic songs and your own notes. Each song plays from its best part in the background after Joy's first tap."
       />
 
       <p className="admin-note admin-note--boxed">
-        <strong>Music:</strong> the playlist shows song titles, artists, notes, and optional record artwork. Sweet by
-        Cigarettes After Sex plays softly in the background through the built-in player. No audio files are stored here.
+        <strong>Music:</strong> the playlist shows song titles, artists, notes, and optional record artwork. Cinnamon Girl,
+        Romantic Story, and the other romantic songs play in order from their best parts through the built-in player. No
+        audio files are stored here.
       </p>
 
       <SubCard title="Music section headings">

@@ -15,6 +15,7 @@ import {
   getScrapbookMusic,
   type ScrapbookMusicConfig,
   type ScrapbookMusicLabels,
+  type ScrapbookTrack,
 } from "@/lib/scrapbook-music";
 import { loadYouTubeApi, type YouTubePlayer } from "@/lib/youtube";
 
@@ -23,6 +24,9 @@ export type MusicSourceState = "loading" | "ready" | "unavailable";
 interface ScrapbookMusicContextValue {
   config: ScrapbookMusicConfig;
   labels: ScrapbookMusicLabels;
+  tracks: ScrapbookTrack[];
+  trackIndex: number;
+  activeTrack: ScrapbookTrack;
   setHost: (node: HTMLDivElement | null) => void;
   playerReady: boolean;
   sourceState: MusicSourceState;
@@ -40,6 +44,10 @@ interface ScrapbookMusicContextValue {
   toggleMute: () => void;
   handleVolume: (value: number) => void;
   seekTo: (seconds: number) => void;
+  /** Switch to a song in the playlist and play it from its best part. */
+  selectTrack: (index: number) => void;
+  /** Move to the next song in the playlist and play it from its best part. */
+  nextTrack: () => void;
   /** Called when Joy opens the storybook: starts the shared soundtrack. */
   beginStorybook: () => void;
   /** Called when she replays the storybook: wait on the cover until she opens it again. */
@@ -71,10 +79,11 @@ function readPlayerState(player: YouTubePlayer): number {
 }
 
 /**
- * One persistent Cigarettes After Sex player for the whole anniversary
+ * One persistent romantic playlist player for the whole anniversary
  * experience. It sits above both the storybook and the scrapbook, so the
- * song keeps its place when pages turn, when the films start, and when Joy
- * steps into the scrapbook.
+ * current song keeps its place when pages turn, when the films start, and
+ * when Joy steps into the scrapbook. When a song ends, the next song plays
+ * from its best part.
  */
 export default function ScrapbookMusicProvider({
   storybookVisible,
@@ -85,6 +94,8 @@ export default function ScrapbookMusicProvider({
 }) {
   const config = getScrapbookMusic();
   const labels = config.labels;
+  const tracks = config.tracks;
+  const firstTrack = tracks[0];
 
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
@@ -95,7 +106,8 @@ export default function ScrapbookMusicProvider({
     muted: false,
   });
   const userPausedRef = useRef(false);
-  const lastTimeRef = useRef(config.startSeconds);
+  const trackIndexRef = useRef(0);
+  const lastTimeRef = useRef(firstTrack.startSeconds);
   const recoverRef = useRef({ attempts: 0, pausedSince: 0, bufferingSince: 0, lastAttempt: 0 });
 
   const [playerReady, setPlayerReady] = useState(false);
@@ -108,14 +120,16 @@ export default function ScrapbookMusicProvider({
   const [bookOpened, setBookOpened] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
+  const [trackIndex, setTrackIndex] = useState(0);
   const [timing, setTiming] = useState({
-    current: config.startSeconds,
-    duration: config.durationSeconds,
+    current: firstTrack.startSeconds,
+    duration: firstTrack.durationSeconds,
   });
 
+  const activeTrack = tracks[trackIndex] ?? firstTrack;
   const playing = playbackState === 1 || playbackState === 3;
   const unavailable = sourceState === "unavailable";
-  // The song waits until Joy opens the book (or starts browsing the scrapbook).
+  // The playlist waits until Joy opens the book (or starts browsing the scrapbook).
   const wantsPlay = interacted && !userPaused && (!storybookVisible || bookOpened);
 
   const clearBlockedTimer = useCallback(() => {
@@ -124,6 +138,17 @@ export default function ScrapbookMusicProvider({
       blockedTimerRef.current = null;
     }
   }, []);
+
+  const armBlockedTimer = useCallback(() => {
+    clearBlockedTimer();
+    blockedTimerRef.current = window.setTimeout(() => {
+      blockedTimerRef.current = null;
+      const current = playerRef.current;
+      if (!current || !intentRef.current.wantsPlay) return;
+      const state = readPlayerState(current);
+      if (state !== 1 && state !== 3) setBlocked(true);
+    }, 3000);
+  }, [clearBlockedTimer]);
 
   // Remember the visitor's first interaction (browser autoplay rules).
   useEffect(() => {
@@ -145,6 +170,15 @@ export default function ScrapbookMusicProvider({
 
   useEffect(() => clearBlockedTimer, [clearBlockedTimer]);
 
+  // Never leave the storybook locked if the YouTube player cannot load.
+  useEffect(() => {
+    if (playerReady || sourceState !== "loading") return;
+    const timer = window.setTimeout(() => {
+      setSourceState((current) => (current === "loading" ? "unavailable" : current));
+    }, 10000);
+    return () => window.clearTimeout(timer);
+  }, [playerReady, sourceState]);
+
   // Create the single YouTube player once. It is mounted in the scrapbook
   // dock host, which stays in the DOM (only faded out) while the storybook is open.
   useEffect(() => {
@@ -161,7 +195,7 @@ export default function ScrapbookMusicProvider({
         host.appendChild(mount);
 
         player = new YT.Player(mount, {
-          videoId: config.youtubeId,
+          videoId: firstTrack.youtubeId,
           width: "100%",
           height: "100%",
           playerVars: {
@@ -173,7 +207,7 @@ export default function ScrapbookMusicProvider({
             modestbranding: 1,
             playsinline: 1,
             rel: 0,
-            start: config.startSeconds,
+            start: firstTrack.startSeconds,
             origin: window.location.origin,
           },
           events: {
@@ -181,6 +215,8 @@ export default function ScrapbookMusicProvider({
               if (cancelled) return;
               const target = event.target;
               playerRef.current = target;
+              const index = trackIndexRef.current;
+              const track = tracks[index] ?? firstTrack;
               try {
                 const frame = target.getIframe();
                 frame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
@@ -193,8 +229,12 @@ export default function ScrapbookMusicProvider({
                   intentRef.current.volume > 0 ? intentRef.current.volume : config.defaultVolume,
                 );
                 if (intentRef.current.muted) target.mute();
-                // Start at the chorus (0:40) instead of the intro.
-                target.seekTo(config.startSeconds, true);
+                // The first song is already loaded at its best part through the
+                // start parameter. Keep it ready so playVideo() inside the tap
+                // starts it at once, including on iPhone Safari.
+                if (index !== 0) {
+                  target.cueVideoById(track.youtubeId, track.startSeconds);
+                }
               } catch {
                 // Volume and seeking are best-effort on every browser.
               }
@@ -215,13 +255,19 @@ export default function ScrapbookMusicProvider({
                 recoverRef.current.bufferingSince = 0;
               }
               if (state === 0 && intentRef.current.wantsPlay) {
-                // Loop back to the chorus so the music never falls silent.
+                // The song ended: move to the next one and start at its best part.
+                const nextIndex = (trackIndexRef.current + 1) % tracks.length;
+                const next = tracks[nextIndex] ?? firstTrack;
+                trackIndexRef.current = nextIndex;
+                lastTimeRef.current = next.startSeconds;
+                recoverRef.current = { attempts: 0, pausedSince: 0, bufferingSince: 0, lastAttempt: 0 };
+                setTrackIndex(nextIndex);
+                setTiming({ current: next.startSeconds, duration: next.durationSeconds });
                 try {
-                  lastTimeRef.current = config.startSeconds;
-                  event.target.seekTo(config.startSeconds, true);
+                  event.target.loadVideoById(next.youtubeId, next.startSeconds);
                   event.target.playVideo();
                 } catch {
-                  // The play button remains available.
+                  // The play and next buttons remain available.
                 }
               }
             },
@@ -260,16 +306,16 @@ export default function ScrapbookMusicProvider({
   }, [
     clearBlockedTimer,
     config.defaultVolume,
-    config.startSeconds,
-    config.youtubeId,
+    firstTrack,
     host,
     labels.videoTitle,
+    tracks,
   ]);
 
   const attemptPlay = useCallback(() => {
     if (unavailable) return;
     const player = playerRef.current;
-    if (!player) return;
+    if (!player || !playerReady) return;
     recoverRef.current.attempts = 0;
     recoverRef.current.pausedSince = 0;
     recoverRef.current.bufferingSince = 0;
@@ -280,15 +326,8 @@ export default function ScrapbookMusicProvider({
       setBlocked(true);
       return;
     }
-    clearBlockedTimer();
-    blockedTimerRef.current = window.setTimeout(() => {
-      blockedTimerRef.current = null;
-      const current = playerRef.current;
-      if (!current || !intentRef.current.wantsPlay) return;
-      const state = readPlayerState(current);
-      if (state !== 1 && state !== 3) setBlocked(true);
-    }, 3000);
-  }, [clearBlockedTimer, unavailable]);
+    armBlockedTimer();
+  }, [armBlockedTimer, playerReady, unavailable]);
 
   // Keep the soundtrack playing whenever Joy wants it: from the moment she
   // opens the storybook, through every page turn and the films, and in the
@@ -302,6 +341,50 @@ export default function ScrapbookMusicProvider({
     if (state === 1 || state === 3) return;
     attemptPlay();
   }, [attemptPlay, playerReady, unavailable, wantsPlay]);
+
+  const switchToTrack = useCallback(
+    (index: number) => {
+      if (unavailable || tracks.length === 0) return;
+      const nextIndex = ((index % tracks.length) + tracks.length) % tracks.length;
+      const next = tracks[nextIndex] ?? firstTrack;
+      trackIndexRef.current = nextIndex;
+      lastTimeRef.current = next.startSeconds;
+      recoverRef.current = { attempts: 0, pausedSince: 0, bufferingSince: 0, lastAttempt: 0 };
+      setTrackIndex(nextIndex);
+      setTiming({ current: next.startSeconds, duration: next.durationSeconds });
+      clearBlockedTimer();
+      setBlocked(false);
+      userPausedRef.current = false;
+      intentRef.current.wantsPlay = true;
+      setInteracted(true);
+      setUserPaused(false);
+
+      const player = playerRef.current;
+      if (!player || !playerReady) return;
+      try {
+        // loadVideoById starts the new song from its best part inside the click.
+        player.loadVideoById(next.youtubeId, next.startSeconds);
+        player.playVideo();
+      } catch {
+        setBlocked(true);
+        return;
+      }
+      armBlockedTimer();
+    },
+    [armBlockedTimer, clearBlockedTimer, firstTrack, playerReady, tracks, unavailable],
+  );
+
+  const selectTrack = useCallback(
+    (index: number) => {
+      switchToTrack(index);
+    },
+    [switchToTrack],
+  );
+
+  const nextTrack = useCallback(() => {
+    if (unavailable || tracks.length === 0) return;
+    switchToTrack((trackIndexRef.current + 1) % tracks.length);
+  }, [switchToTrack, tracks.length, unavailable]);
 
   const togglePlay = useCallback(() => {
     if (unavailable) return;
@@ -385,7 +468,6 @@ export default function ScrapbookMusicProvider({
     setInteracted(true);
     setBookOpened(true);
     setUserPaused(false);
-    // Start inside the click event so Safari and mobile browsers allow sound.
     attemptPlay();
   }, [attemptPlay]);
 
@@ -422,7 +504,7 @@ export default function ScrapbookMusicProvider({
 
   // While the storybook is open the player is hidden, so a pause or a stall is
   // never something Joy asked for. Nudge it back to play, and as a last resort
-  // reload the song near where it stopped so the soundtrack keeps going.
+  // reload the current song near where it stopped so the soundtrack keeps going.
   useEffect(() => {
     if (!playerReady || !storybookVisible || unavailable) return;
     const interval = window.setInterval(() => {
@@ -463,6 +545,7 @@ export default function ScrapbookMusicProvider({
       recover.lastAttempt = now;
       recover.pausedSince = 0;
       recover.bufferingSince = 0;
+      const track = tracks[trackIndexRef.current] ?? firstTrack;
       try {
         if (recover.attempts === 1) {
           player.playVideo();
@@ -470,11 +553,11 @@ export default function ScrapbookMusicProvider({
           const resumeAt =
             recover.attempts === 2
               ? Math.max(
-                  config.startSeconds,
-                  Math.floor(lastTimeRef.current || config.startSeconds),
+                  track.startSeconds,
+                  Math.floor(lastTimeRef.current || track.startSeconds),
                 )
-              : config.startSeconds;
-          player.loadVideoById(config.youtubeId, resumeAt);
+              : track.startSeconds;
+          player.loadVideoById(track.youtubeId, resumeAt);
           player.playVideo();
         }
       } catch {
@@ -482,7 +565,7 @@ export default function ScrapbookMusicProvider({
       }
     }, 1500);
     return () => window.clearInterval(interval);
-  }, [config.startSeconds, config.youtubeId, playerReady, storybookVisible, unavailable]);
+  }, [firstTrack, playerReady, storybookVisible, tracks, unavailable]);
 
   // Read the play position for the scrapbook progress bars.
   useEffect(() => {
@@ -513,6 +596,9 @@ export default function ScrapbookMusicProvider({
       value={{
         config,
         labels,
+        tracks,
+        trackIndex,
+        activeTrack,
         setHost,
         playerReady,
         sourceState,
@@ -530,6 +616,8 @@ export default function ScrapbookMusicProvider({
         toggleMute,
         handleVolume,
         seekTo,
+        selectTrack,
+        nextTrack,
         beginStorybook,
         pauseForCover,
       }}

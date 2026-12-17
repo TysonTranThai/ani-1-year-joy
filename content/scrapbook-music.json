@@ -1,28 +1,85 @@
 {
-  "trackTitle": "Sweet",
-  "trackArtist": "Cigarettes After Sex",
-  "youtubeId": "pZ31pyTZdh0",
-  "startSeconds": 40,
-  "durationSeconds": 292,
   "defaultVolume": 45,
-  "startHint": "Starts at 0:40, at the chorus: “It's so sweet, knowing that you love me…”",
-  "sourceNote": "Plays from the official Cigarettes After Sex video. No song files are stored on this site.",
+  "sourceNote": "Plays from official artist videos. No song files are stored on this site.",
   "labels": {
     "eyebrow": "Background song",
     "play": "Play music",
     "pause": "Pause music",
+    "next": "Next song",
     "mute": "Mute music",
     "unmute": "Unmute music",
     "volume": "Volume",
-    "seek": "Change where Sweet plays",
+    "seek": "Change where the song plays",
     "videoOpen": "Show the music video",
     "videoClose": "Hide the music video",
-    "videoTitle": "Sweet by Cigarettes After Sex",
+    "videoTitle": "Our romantic playlist",
     "loading": "Loading the song…",
     "blocked": "Tap play to start",
     "unavailable": "The song can't play here",
     "unavailableNote": "The player didn't load. Try refreshing the page.",
     "mutedLabel": "Muted",
-    "featuredBadge": "Plays here"
-  }
+    "featuredBadge": "Playing now"
+  },
+  "tracks": [
+    {
+      "id": "cinnamon-girl",
+      "title": "Cinnamon Girl",
+      "artist": "Lana Del Rey",
+      "note": "Dreamy and soft. The chorus feels like holding you close.",
+      "youtubeId": "DCYmJDO2_IE",
+      "startSeconds": 52,
+      "durationSeconds": 301,
+      "startHint": "Starts at 0:52, at the chorus: “If you hold me without hurting me…”"
+    },
+    {
+      "id": "romantic-story",
+      "title": "Romantic Story",
+      "artist": "Lemeria",
+      "note": "A gentle love story with no words. It sounds like a quiet night with you.",
+      "youtubeId": "btujo1fG1wU",
+      "startSeconds": 15,
+      "durationSeconds": 130,
+      "startHint": "Starts at 0:15, where the gentle beat comes in."
+    },
+    {
+      "id": "love",
+      "title": "Love",
+      "artist": "Lana Del Rey",
+      "note": "Warm and hopeful. It feels like being young and in love with you.",
+      "youtubeId": "3-NTv0CdFCk",
+      "startSeconds": 59,
+      "durationSeconds": 295,
+      "startHint": "Starts at 0:59, at the chorus: “To be young and in love…”"
+    },
+    {
+      "id": "fade-into-you",
+      "title": "Fade Into You",
+      "artist": "Mazzy Star",
+      "note": "Slow and tender. I want to hold your hand through this one.",
+      "youtubeId": "avv2IIdDnnk",
+      "startSeconds": 15,
+      "durationSeconds": 296,
+      "startHint": "Starts at 0:15, right at the first line: “I wanna hold the hand inside you…”"
+    },
+    {
+      "id": "until-i-found-you",
+      "title": "Until I Found You",
+      "artist": "Stephen Sanchez",
+      "note": "A sweet old-school love song. It makes me think of how I found you.",
+      "youtubeId": "GxldQ9eX2wo",
+      "startSeconds": 33,
+      "durationSeconds": 176,
+      "startHint": "Starts at 0:33, at the chorus: “I would never fall in love again until I found her…”"
+    },
+    {
+      "id": "birds-of-a-feather",
+      "title": "Birds of a Feather",
+      "artist": "Billie Eilish",
+      "note": "Soft and bright. It reminds me that I want to stay by your side.",
+      "youtubeId": "V9PVRfjEBTI",
+      "startSeconds": 41,
+      "durationSeconds": 231,
+      "startHint": "Starts at 0:41, at the chorus: “Birds of a feather, we should stick together…”"
+    }
+  ]
 }

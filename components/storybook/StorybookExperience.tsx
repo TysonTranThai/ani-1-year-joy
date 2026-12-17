@@ -31,7 +31,8 @@ function useIsMobile(): boolean {
 export default function StorybookExperience({ storybook, onExplore }: StorybookExperienceProps) {
   const reduce = useReducedMotion() ?? false;
   const isMobile = useIsMobile();
-  const { beginStorybook, pauseForCover, toggleMute } = useScrapbookMusic();
+  const { beginStorybook, pauseForCover, toggleMute, playerReady, unavailable, labels } =
+    useScrapbookMusic();
 
   const [phase, setPhase] = useState<Phase>("closed");
   const [pageIndex, setPageIndex] = useState(0);
@@ -47,6 +48,8 @@ export default function StorybookExperience({ storybook, onExplore }: StorybookE
 
   const pages = storybook.pages;
   const total = pages.length;
+  // Safari only starts sound when the player is already loaded at tap time.
+  const musicLoading = !playerReady && !unavailable;
 
   const clearTurnTimeout = useCallback(() => {
     if (turnTimeoutRef.current !== null) {
@@ -106,8 +109,8 @@ export default function StorybookExperience({ storybook, onExplore }: StorybookE
   }, [clearTurnTimeout]);
 
   const handleOpen = useCallback(() => {
-    if (phase !== "closed") return;
-    // The shared Cigarettes After Sex soundtrack starts with this gesture.
+    if (phase !== "closed" || musicLoading) return;
+    // The shared romantic playlist starts with this gesture on a ready player.
     beginStorybook();
     setPhase("opening");
     if (openTimerRef.current !== null) window.clearTimeout(openTimerRef.current);
@@ -124,7 +127,7 @@ export default function StorybookExperience({ storybook, onExplore }: StorybookE
       },
       reduce ? 260 : 1500,
     );
-  }, [beginStorybook, phase, reduce]);
+  }, [beginStorybook, musicLoading, phase, reduce]);
 
   const goNext = useCallback(() => {
     if (phase !== "reading" || turnRef.current) return;
@@ -351,6 +354,8 @@ export default function StorybookExperience({ storybook, onExplore }: StorybookE
         <BookCover
           cover={storybook.cover}
           opening={phase === "opening"}
+          musicLoading={musicLoading}
+          loadingLabel={labels.loading}
           reduce={reduce}
           onOpen={handleOpen}
         />

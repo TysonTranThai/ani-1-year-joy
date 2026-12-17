@@ -13,12 +13,22 @@ import StorybookMusic from "./StorybookMusic";
 interface BookCoverProps {
   cover: StoryCover;
   opening: boolean;
+  musicLoading: boolean;
+  loadingLabel: string;
   reduce: boolean;
   onOpen: () => void;
 }
 
-export function BookCover({ cover, opening, reduce, onOpen }: BookCoverProps) {
+export function BookCover({
+  cover,
+  opening,
+  musicLoading,
+  loadingLabel,
+  reduce,
+  onOpen,
+}: BookCoverProps) {
   const openRef = useRef<HTMLButtonElement>(null);
+  const openDisabled = opening || musicLoading;
 
   useEffect(() => {
     if (!opening) openRef.current?.focus({ preventScroll: true });
@@ -28,6 +38,7 @@ export function BookCover({ cover, opening, reduce, onOpen }: BookCoverProps) {
     <div
       className={`story-cover-scene ${opening ? "is-opening" : ""} ${reduce ? "is-reduced" : ""}`}
       data-testid="storybook-cover"
+      aria-busy={musicLoading || undefined}
     >
       <div className="story-cover-glow" aria-hidden="true" />
 
@@ -43,8 +54,8 @@ export function BookCover({ cover, opening, reduce, onOpen }: BookCoverProps) {
           ref={openRef}
           className="story-book-closed"
           onClick={onOpen}
-          disabled={opening}
-          aria-label={`${cover.title} — ${cover.openLabel}`}
+          disabled={openDisabled}
+          aria-label={`${cover.title} — ${musicLoading ? loadingLabel : cover.openLabel}`}
         >
           <span className="story-book-shadow" aria-hidden="true" />
           <span className="story-book-pages-edge story-book-pages-edge--right" aria-hidden="true" />
@@ -110,13 +121,13 @@ export function BookCover({ cover, opening, reduce, onOpen }: BookCoverProps) {
           type="button"
           className="story-btn story-btn--primary story-open-btn"
           onClick={onOpen}
-          disabled={opening}
+          disabled={openDisabled}
         >
-          {opening ? "Opening..." : cover.openLabel}
+          {musicLoading ? loadingLabel : opening ? "Opening..." : cover.openLabel}
           <HeartIcon />
         </button>
         <p className="story-cover-hint" aria-live="polite">
-          {opening ? "Here we go..." : cover.hint}
+          {musicLoading ? "One moment..." : opening ? "Here we go..." : cover.hint}
         </p>
       </div>
     </div>

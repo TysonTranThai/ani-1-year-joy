@@ -4,6 +4,7 @@ export interface ScrapbookMusicLabels {
   eyebrow: string;
   play: string;
   pause: string;
+  next: string;
   mute: string;
   unmute: string;
   volume: string;
@@ -20,22 +21,31 @@ export interface ScrapbookMusicLabels {
 }
 
 /**
- * The soundtrack for the whole anniversary experience — the storybook and
- * the scrapbook album share one persistent player. "Sweet" plays through
- * the official YouTube embed, starting at the first chorus (0:40) so the
- * first words Joy hears are "It's so sweet, knowing that you love me".
- * No audio files are stored on this site.
+ * One song in the shared romantic playlist. Each song starts at its best
+ * part (the chorus or the first strong line) instead of the intro.
  */
-export interface ScrapbookMusicConfig {
-  trackTitle: string;
-  trackArtist: string;
+export interface ScrapbookTrack {
+  id: string;
+  title: string;
+  artist: string;
+  note: string;
   youtubeId: string;
   startSeconds: number;
   durationSeconds: number;
-  defaultVolume: number;
   startHint: string;
+}
+
+/**
+ * The soundtrack for the whole anniversary experience. The storybook and
+ * the scrapbook album share one persistent player. Songs play through the
+ * official YouTube embeds, starting at their best parts, then move on to
+ * the next song. No audio files are stored on this site.
+ */
+export interface ScrapbookMusicConfig {
+  defaultVolume: number;
   sourceNote: string;
   labels: ScrapbookMusicLabels;
+  tracks: ScrapbookTrack[];
 }
 
 const config = rawConfig as ScrapbookMusicConfig;
