@@ -1,5 +1,5 @@
-:HL["/ani-1-year-joy/_next/static/chunks/3jvbrd8h3wpfh.css","style"]
+:HL["/ani-1-year-joy/_next/static/chunks/2uezvzul9fn1l.css","style"]
 :HL["/ani-1-year-joy/_next/static/chunks/0xcbyfcl0plv2.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"dPGzqBN6ycdrM2-ItV8pt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"T0AqEiwARZ-8HMxSfmPWq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
